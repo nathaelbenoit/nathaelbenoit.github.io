@@ -29,7 +29,7 @@
     li.className = 'carte';
     li.innerHTML = `
       <div class="carte-visuel">${p.image
-        ? `<img src="${echapper(cheminProjet(p, p.image))}" alt="" width="960" height="600" loading="lazy">`
+        ? vignette(p)
         : dossard(i + 1, p.outils[0])}${etiquettes(p)}</div>
       <h3><a href="projet.html?id=${encodeURIComponent(p.id)}">${echapper(p.titre)}</a></h3>
       <p>${echapper(p.resume)}</p>

@@ -8,6 +8,12 @@ const echapper = texte => String(texte)
 // Adresse d'un fichier de projet : chaque projet a son dossier dans assets/projets/
 const cheminProjet = (projet, fichier) => `assets/projets/${projet.id}/${fichier}`;
 
+// Vignette d'un projet, en deux tailles : le navigateur choisit selon la place disponible
+const vignette = p => {
+  const grande = cheminProjet(p, p.image);
+  return `<img src="${grande}" srcset="${grande.replace('.webp', '-480.webp')} 480w, ${grande} 960w" sizes="(max-width: 40em) 92vw, (max-width: 60em) 46vw, 380px" alt="" width="960" height="600" loading="lazy">`;
+};
+
 // Étiquettes posées en haut à gauche de l'image : type du projet, puis distinction éventuelle
 const etiquettes = p => `<p class="etiquettes"><span class="etiquette">${echapper(p.type)}</span>${
   p.badge ? `<span class="maillot">${echapper(p.badge)}</span>` : ''}</p>`;
@@ -19,8 +25,12 @@ const dossard = (numero, outil) =>
 (() => {
   const racine = document.documentElement;
   const boutonTheme = document.querySelector('.bouton-theme');
-  const nommerTheme = () => boutonTheme.setAttribute('aria-label',
-    racine.dataset.theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre');
+  const nommerTheme = () => {
+    boutonTheme.setAttribute('aria-label',
+      racine.dataset.theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre');
+    // Couleur de la barre du navigateur sur téléphone
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(racine).getPropertyValue('--fond').trim();
+  };
 
   nommerTheme();
   boutonTheme.addEventListener('click', () => {

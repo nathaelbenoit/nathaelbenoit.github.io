@@ -50,7 +50,7 @@
       <p class="retour"><a href="projets.html">Tous les projets</a></p>
       <h1>${e(p.titre)}</h1>
       <p class="chapo">${e(p.resume)}</p>
-      ${lienExterne ? `<p class="boutons" style="margin-top:1.4rem"><a class="bouton" href="${e(lienExterne.fichier)}" target="_blank" rel="noopener">${e(lienExterne.titre)}<span class="lecteur-seul"> (nouvel onglet)</span></a></p>` : ''}
+      ${lienExterne ? `<p class="boutons espace"><a class="bouton" href="${e(lienExterne.fichier)}" target="_blank" rel="noopener">${e(lienExterne.titre)}<span class="lecteur-seul"> (nouvel onglet)</span></a></p>` : ''}
     </header>
     <article class="fiche">
       <figure class="fiche-visuel">${p.image

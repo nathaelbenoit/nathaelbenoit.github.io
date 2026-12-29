@@ -12,8 +12,11 @@
   <meta property="og:description" content="Étudiant en 3e année de BUT Science des données et alternant data analyst. Projets, alternance et parcours vers une école d’ingénieurs à la rentrée 2027.">
   <meta property="og:image" content="https://nathaelbenoit.github.io/assets/images/partage.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/icone-180.png">
   <link rel="preload" href="assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>
     // Appliqué avant l'affichage pour éviter un flash : choix enregistré, sinon préférence du système
@@ -22,6 +25,20 @@
       try { theme = localStorage.getItem('theme'); } catch {}
       document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     })();
+  </script>
+  <!-- Fiche lue par les moteurs de recherche -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nathaël Benoit",
+    "url": "https://nathaelbenoit.github.io/",
+    "image": "https://nathaelbenoit.github.io/assets/images/profil.png",
+    "jobTitle": "Data analyst en alternance",
+    "worksFor": { "@type": "Organization", "name": "Laboratoire Science et Nature" },
+    "knowsAbout": ["Power BI", "DAX", "SQL", "Python", "Azure Data Factory", "Visualisation de données"],
+    "sameAs": ["https://www.linkedin.com/in/nathael-benoit/", "https://github.com/nathaelbenoit"]
+  }
   </script>
 </head>
 <body>
@@ -49,7 +66,7 @@
     </div>
   </header>
 
-  <main id="contenu">
+  <main id="contenu" tabindex="-1">
     <section class="ouverture" aria-labelledby="titre-accueil">
       <div class="cadre ouverture-texte">
         <div>
@@ -90,7 +107,7 @@
         <div class="victoire">
           <div>
             <h2>Première place nationale au Challenge Dataviz 2025</h2>
-            <p class="chapo" style="margin-top:1rem">En une journée et à cinq, nous avons répondu à une question&nbsp;: grandir dans la «&nbsp;diagonale du vide&nbsp;» a-t-il un effet sur les études&nbsp;?</p>
+            <p class="chapo espace">En une journée et à cinq, nous avons répondu à une question&nbsp;: grandir dans la «&nbsp;diagonale du vide&nbsp;» a-t-il un effet sur les études&nbsp;?</p>
             <ol class="classement" aria-label="Podium national">
               <li><span class="rang">1</span><span class="ville">Niort</span><span>notre équipe</span></li>
               <li><span class="rang">2</span><span class="ville">Grenoble</span></li>
@@ -107,31 +124,31 @@
 
         <ul class="grille grille-phares">
           <li class="carte">
-            <div class="carte-visuel"><img src="assets/projets/metapolis/visuel.webp" alt="" width="960" height="600" loading="lazy"><p class="etiquettes"><span class="etiquette">Projet universitaire</span></p></div>
+            <div class="carte-visuel"><img src="assets/projets/metapolis/visuel.webp" srcset="assets/projets/metapolis/visuel-480.webp 480w, assets/projets/metapolis/visuel.webp 960w" sizes="(max-width: 60em) 92vw, 46vw" alt="" width="960" height="600" loading="lazy"><p class="etiquettes"><span class="etiquette">Projet universitaire</span></p></div>
             <h3><a href="projet.html?id=metapolis">MétaPolis&nbsp;: comparer les villes françaises</a></h3>
             <p>Application en ligne qui compare deux villes sur la population, l’emploi, le logement et la météo.</p>
             <p class="carte-infos">Python, Streamlit, Plotly</p>
           </li>
           <li class="carte">
-            <div class="carte-visuel"><img src="assets/projets/calyxis/visuel.webp" alt="" width="960" height="600" loading="lazy"><p class="etiquettes"><span class="etiquette">Projet universitaire</span></p></div>
+            <div class="carte-visuel"><img src="assets/projets/calyxis/visuel.webp" srcset="assets/projets/calyxis/visuel-480.webp 480w, assets/projets/calyxis/visuel.webp 960w" sizes="(max-width: 40em) 92vw, 46vw" alt="" width="960" height="600" loading="lazy"><p class="etiquettes"><span class="etiquette">Projet universitaire</span></p></div>
             <h3><a href="projet.html?id=calyxis">Calyxis&nbsp;: comprendre les accidents de la vie courante</a></h3>
             <p>Outil qui nettoie les données de l’observatoire MAVIE et alimente automatiquement un tableau de bord.</p>
             <p class="carte-infos">Python, BigQuery, Looker Studio</p>
           </li>
           <li class="carte">
-            <div class="carte-visuel"><img src="assets/projets/sig-mcdonalds/visuel.webp" alt="" width="960" height="600" loading="lazy"><p class="etiquettes"><span class="etiquette">Projet universitaire</span></p></div>
+            <div class="carte-visuel"><img src="assets/projets/sig-mcdonalds/visuel.webp" srcset="assets/projets/sig-mcdonalds/visuel-480.webp 480w, assets/projets/sig-mcdonalds/visuel.webp 960w" sizes="(max-width: 40em) 92vw, (max-width: 60em) 46vw, 380px" alt="" width="960" height="600" loading="lazy"><p class="etiquettes"><span class="etiquette">Projet universitaire</span></p></div>
             <h3><a href="projet.html?id=sig-mcdonalds">Où ouvrir un restaurant&nbsp;? Étude cartographique</a></h3>
             <p>Cartes de l’implantation des restaurants McDonald’s, de la France entière au Poitou-Charentes.</p>
             <p class="carte-infos">QGIS, Excel</p>
           </li>
           <li class="carte">
-            <div class="carte-visuel"><img src="assets/projets/api-webscraping/visuel.webp" alt="" width="960" height="600" loading="lazy"><p class="etiquettes"><span class="etiquette">Projet universitaire</span></p></div>
+            <div class="carte-visuel"><img src="assets/projets/api-webscraping/visuel.webp" srcset="assets/projets/api-webscraping/visuel-480.webp 480w, assets/projets/api-webscraping/visuel.webp 960w" sizes="(max-width: 40em) 92vw, (max-width: 60em) 46vw, 380px" alt="" width="960" height="600" loading="lazy"><p class="etiquettes"><span class="etiquette">Projet universitaire</span></p></div>
             <h3><a href="projet.html?id=api-webscraping">Météo et formations&nbsp;: collecter des données du web</a></h3>
             <p>Un tableau de bord météo alimenté par une API et une collecte des formations de l’Onisep.</p>
             <p class="carte-infos">Python, PHP, JavaScript</p>
           </li>
           <li class="carte">
-            <div class="carte-visuel"><img src="assets/projets/etl-talend/visuel.webp" alt="" width="960" height="600" loading="lazy"><p class="etiquettes"><span class="etiquette">Projet</span></p></div>
+            <div class="carte-visuel"><img src="assets/projets/etl-talend/visuel.webp" srcset="assets/projets/etl-talend/visuel-480.webp 480w, assets/projets/etl-talend/visuel.webp 960w" sizes="(max-width: 40em) 92vw, (max-width: 60em) 46vw, 380px" alt="" width="960" height="600" loading="lazy"><p class="etiquettes"><span class="etiquette">Projet</span></p></div>
             <h3><a href="projet.html?id=etl-talend">Alimenter un entrepôt de ventes avec Talend</a></h3>
             <p>Chaîne ETL complète qui transforme des fichiers sources en un modèle en étoile.</p>
             <p class="carte-infos">Talend</p>
@@ -190,7 +207,7 @@
 
     <section class="section section-teintee" id="a-propos" aria-labelledby="titre-a-propos">
       <div class="cadre a-propos">
-        <figure><img src="assets/images/velo.webp" alt="Deux vélos arrêtés au milieu d’une rivière, en forêt" width="1400" height="788" loading="lazy"></figure>
+        <figure><img src="assets/images/velo.webp" alt="Deux vélos arrêtés au milieu d’une rivière, en forêt" width="1100" height="619" loading="lazy"></figure>
         <div class="pile">
           <h2 id="titre-a-propos">Hors écran, je roule</h2>
           <p>Route ou VTT, je pratique le vélo sous toutes ses formes. Je suis quelques compétitions de VTT, et surtout le Tour de France. J’ai aussi joué au badminton avec l’association sportive de l’université.</p>
@@ -205,7 +222,7 @@
         <div class="pile">
           <h2 id="titre-contact">Parlons de la prochaine étape</h2>
           <p class="chapo">Vous représentez une école d’ingénieurs, ou une entreprise qui cherche un alternant en data pour la rentrée 2027&nbsp;? Écrivez-moi.</p>
-          <div class="boutons" style="margin-top:1.6rem">
+          <div class="boutons espace">
             <a class="bouton" href="mailto:benoitnathael@gmail.com">M’écrire un e-mail</a>
           </div>
         </div>
