@@ -2,38 +2,81 @@
 
 Site en ligne : https://nathaelbenoit.github.io
 
-HTML, CSS et JavaScript, sans étape de compilation. Un `git push` sur `main` met le site à jour.
+Site statique en HTML, CSS et JavaScript, sans dépendance ni compilation. Il est hébergé par GitHub Pages.
 
-## Mettre le site à jour
+## Démarrer
 
-| Je veux... | Je modifie... |
-|---|---|
-| Ajouter un projet | `data/projets.js` : copier un bloc à la fin de la liste (mode d'emploi en haut du fichier) |
-| Ajouter une période d'alternance | `experiences.html` : copier un `<li>` en haut de la liste `periodes` |
-| Changer les projets phares, l'objectif ou le parcours | `index.html` |
-| Remplacer le CV | Déposer le PDF dans `images/`, puis changer le lien « CV » dans `index.html` |
-| Remplacer la photo | `images/profil.png` (carrée, 500 px ou plus) |
-| Changer les couleurs | Les variables en haut de `styles/styles.css` |
-
-Après l'ajout d'un projet, ajouter aussi son adresse dans `sitemap.xml`.
-
-Les visuels des projets font 960 x 600 pixels, au format WebP, dans `images/projets/`. Sans visuel, un dossard numéroté s'affiche.
-
-## Voir le site en local
+Il faut Git et Python 3.
 
 ```bash
+git clone --depth 1 https://github.com/nathaelbenoit/nathaelbenoit.github.io.git
+cd nathaelbenoit.github.io
 python -m http.server 8000
 ```
 
-Puis ouvrir http://localhost:8000
+Ouvrir ensuite http://localhost:8000
+
+`--depth 1` évite de télécharger tout l'historique. Le dépôt reste volumineux (environ 180 Mo), surtout à cause des trois vidéos.
 
 ## Organisation
 
-- `index.html` : accueil
-- `projets.html` : catalogue avec filtres
-- `projet.html?id=...` : fiche d'un projet
-- `experiences.html` : alternance et stages
-- `bilan.html` : bilan et apprentissages critiques
-- `pages/` : redirections depuis les anciennes adresses
-- `projets/` : documents, vidéos et fichiers à télécharger
-- `fonts/` : police Barlow (licence OFL)
+```
+.
+├── index.html             Accueil
+├── projets.html           Catalogue des projets, avec filtres
+├── projet.html            Fiche d'un projet (projet.html?id=...)
+├── experiences.html       Alternance et stages
+├── bilan.html             Bilan et apprentissages critiques
+├── 404.html               Page d'erreur
+├── data/
+│   └── projets.js         Contenu de tous les projets
+├── assets/
+│   ├── css/               Feuille de style
+│   ├── js/                commun.js, puis un script par page (page-*.js)
+│   ├── fonts/             Police Barlow (licence OFL)
+│   ├── images/            Images du site et logos
+│   ├── documents/         CV et document de stage
+│   └── projets/<id>/      Un dossier par projet : visuel, PDF, vidéo, code
+├── outils/
+│   └── verifier.py        Contrôle des liens et des fichiers
+├── pages/                 Redirections depuis les anciennes adresses
+├── _archives/             Anciennes images, non publiées
+└── _config.yml            Réglages de GitHub Pages
+```
+
+Les pages HTML restent à la racine, car leur emplacement détermine leur adresse.
+
+## Modifier le site
+
+| Je veux... | Je modifie... |
+|---|---|
+| Ajouter un projet | Voir ci-dessous |
+| Ajouter une période d'alternance | `experiences.html` : copier un `<li>` en haut de la liste `periodes` |
+| Changer les projets phares, l'objectif ou le parcours | `index.html` |
+| Remplacer le CV | `assets/documents/cv-nathael-benoit.pdf`, en gardant le même nom. Changer aussi « Version 2025 » dans `index.html` |
+| Remplacer la photo | `assets/images/profil.png` (carrée, 500 px ou plus) |
+| Changer les couleurs | Les variables en haut de `assets/css/styles.css` |
+| Changer le menu ou le pied de page | Les six pages HTML de la racine, où ils sont identiques |
+
+### Ajouter un projet
+
+1. Créer le dossier `assets/projets/<id>/` et y déposer les fichiers. L'`id` est court, en minuscules, sans accent ni espace.
+2. Ajouter un bloc à la fin de la liste dans `data/projets.js`. Le mode d'emploi est en haut du fichier.
+3. Ajouter l'adresse du projet dans `sitemap.xml`.
+4. Lancer la vérification.
+
+## Vérifier et publier
+
+```bash
+python outils/verifier.py
+```
+
+Le script signale les liens cassés, les fichiers manquants ou inutilisés et les projets absents du plan du site.
+
+Le travail se fait sur la branche `develop`. Fusionner `develop` dans `main` et pousser `main` met le site en ligne.
+
+## Conventions
+
+- Noms de fichiers en minuscules, sans accent ni espace, avec des tirets : `note-prevision.pdf`.
+- Fichiers en UTF-8, indentés de 2 espaces (4 en Python). `.editorconfig` règle l'éditeur automatiquement.
+- Messages de commit en français, au présent : « Ajoute le projet X ».
