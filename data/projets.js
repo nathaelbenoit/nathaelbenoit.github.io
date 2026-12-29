@@ -86,6 +86,8 @@ const PROJETS = [
     ],
     acquis: 'Manipuler les structures de données de Python et partir du besoin du client avant de coder.',
     ac: ['AC11.01', 'AC11.02', 'AC11.03', 'AC11.04', 'AC11.05', 'AC11.06'],
+    image: 'visuel.webp',
+    alt: 'Avant et après : un événement parisien au format JSON, puis les mêmes données rangées dans un tableau CSV',
     documents: [
       { type: 'pdf', titre: 'Compte rendu', fichier: 'compte-rendu.pdf', taille: '250 Ko' },
       { type: 'fichiers', titre: 'Fichiers du projet (.rar)', fichier: 'fichiers.rar', taille: '1,8 Mo' }
@@ -167,7 +169,7 @@ const PROJETS = [
     acquis: 'Suivre un projet de base de données de bout en bout, de la conception aux tests.',
     ac: ['AC11.01', 'AC11.02', 'AC11.03', 'AC11.04', 'AC11.05', 'AC11.06'],
     image: 'visuel.webp',
-    alt: 'Interface de l’application : choix d’une requête dans une liste, puis affichage du résultat',
+    alt: 'Interface de l’application : import d’un fichier, choix d’une requête et boutons pour afficher chaque table',
     documents: [
       { type: 'pdf', titre: 'Compte rendu', fichier: 'compte-rendu.pdf', taille: '570 Ko' },
       { type: 'fichiers', titre: 'Code SQL et Python (.zip)', fichier: 'code-source.zip', taille: '570 Ko' }
@@ -211,6 +213,8 @@ const PROJETS = [
     ],
     acquis: 'Observer concrètement la fluctuation d’échantillonnage et l’intérêt de la stratification.',
     ac: ['AC12.01', 'AC12.02', 'AC12.05', 'AC12.06'],
+    image: 'visuel.webp',
+    alt: 'Résultats de dix sondages aléatoires simples : population estimée, population réelle et marge d’erreur',
     documents: [{ type: 'pdf', titre: 'Rapport', fichier: 'rapport.pdf', taille: '660 Ko' }]
   },
   {
@@ -361,6 +365,8 @@ const PROJETS = [
     ],
     acquis: 'Comprendre concrètement le rôle d’un entrepôt de données et l’ordonnancement des traitements, que je retrouve dans mon alternance.',
     ac: ['AC21.02', 'AC21.03', 'AC24.02VCOD', 'AC24.03VCOD'],
+    image: 'visuel.webp',
+    alt: 'Traitement Talend : les dimensions et les ventes sont croisées, puis séparées entre ventes valides et rejets',
     documents: [
       { type: 'pdf', titre: 'Sujet de l’étude de cas', fichier: 'sujet.pdf', taille: '1,3 Mo' },
       { type: 'fichiers', titre: 'Projet Talend (.zip)', fichier: 'projet-talend.zip', taille: '5,9 Mo' }
@@ -425,6 +431,8 @@ const PROJETS = [
     ],
     acquis: 'Choisir entre API et scraping, et fiabiliser une collecte automatisée.',
     ac: [],
+    image: 'visuel.webp',
+    alt: 'Carte de France des stations météo, colorées selon leur température moyenne',
     documents: [
       { type: 'pdf', titre: 'Sujet du projet', fichier: 'sujet.pdf', taille: '300 Ko' },
       { type: 'fichiers', titre: 'Code source (.zip)', fichier: 'code-source.zip', taille: '1,7 Mo' }
