@@ -3,8 +3,9 @@
 
   AJOUTER UN PROJET
     1. Créer le dossier assets/projets/<id>/ et y déposer les fichiers du projet.
-    2. Copier un bloc { ... } à la FIN de la liste PROJETS et modifier les champs.
-    3. Lancer : python outils/verifier.py
+    2. Préparer le visuel : python outils/vignettes.py <id> <capture.png>
+    3. Copier un bloc { ... } à la FIN de la liste PROJETS et modifier les champs.
+    4. Lancer : python outils/verifier.py
   Le catalogue, les filtres, la fiche du projet et le tableau des compétences
   du bilan se mettent à jour tout seuls.
 
@@ -24,8 +25,9 @@
     resultat   facultatif : ce qui a été obtenu
     acquis     ce que le projet a apporté
     ac         codes des apprentissages critiques (libellés plus bas)
-    image      facultatif : visuel de 960 x 600 pixels au format WebP
-               (sans image, un dossard numéroté est affiché)
+    image      facultatif : 'visuel.webp', de 960 x 600 pixels, accompagné de
+               'visuel-480.webp' pour les petits écrans. outils/vignettes.py crée
+               les deux. Sans image, un dossard numéroté est affiché
     alt        description du visuel
     documents  type : 'pdf', 'video', 'fichiers' ou 'lien'
                fichier : nom du fichier dans le dossier du projet, ou adresse

@@ -10,7 +10,8 @@ from urllib.parse import unquote, urlparse
 
 RACINE = Path(__file__).resolve().parent.parent
 SITE = "https://nathaelbenoit.github.io/"
-erreurs = []
+TYPES = ("Projet", "Projet universitaire", "Concours")
+erreurs, avertissements = [], []
 
 
 def lire(chemin):
@@ -30,7 +31,7 @@ def existe(chemin):
     return dossier.is_file()
 
 
-# 1. Projets : identifiants, fichiers et apprentissages critiques
+# 1. Projets : identifiants, types, fichiers, visuels et apprentissages critiques
 source = lire("data/projets.js")
 blocs = re.split(r"^  \{\n(?=    id: ')", source.split("const COMPETENCES")[0], flags=re.M)[1:]
 libelles = set(re.findall(r"^  '(AC[^']+)':", source, flags=re.M))
@@ -40,6 +41,17 @@ for bloc in blocs:
     if pid in ids:
         erreurs.append(f"projet « {pid} » : identifiant en double")
     ids.append(pid)
+    genre = re.search(r"^    type: '([^']*)'", bloc, flags=re.M)
+    if not genre or genre.group(1) not in TYPES:
+        erreurs.append(f"projet « {pid} » : type absent ou inconnu, attendu {' / '.join(TYPES)}")
+    visuel = re.search(r"^    image: '([^']+)'", bloc, flags=re.M)
+    if not visuel:
+        avertissements.append(f"projet « {pid} » : pas d'image, un dossard numéroté est affiché")
+    else:
+        petite = f"assets/projets/{pid}/{visuel.group(1).replace('.webp', '-480.webp')}"
+        utilises.add(petite)
+        if not existe(petite):
+            erreurs.append(f"projet « {pid} » : petite image absente, lancer outils/vignettes.py")
     for fichier in re.findall(r"(?:image|fichier|affiche): '([^']+)'", bloc):
         if fichier.startswith("https://"):
             continue
@@ -99,6 +111,8 @@ for pid in ids:
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 print(f"{len(pages)} pages et {len(ids)} projets contrôlés.")
+for avertissement in avertissements:
+    print(f"  À noter : {avertissement}")
 if erreurs:
     print(f"{len(erreurs)} problème(s) :")
     print("\n".join(f"  - {e}" for e in erreurs))

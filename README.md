@@ -38,7 +38,8 @@ Ouvrir ensuite http://localhost:8000
 │   ├── documents/         CV et document de stage
 │   └── projets/<id>/      Un dossier par projet : visuel, PDF, vidéo, code
 ├── outils/
-│   └── verifier.py        Contrôle des liens et des fichiers
+│   ├── verifier.py        Contrôle des liens et des fichiers
+│   └── vignettes.py       Création des visuels en deux tailles
 ├── pages/                 Redirections depuis les anciennes adresses
 ├── _archives/             Anciennes images, non publiées
 └── _config.yml            Réglages de GitHub Pages
@@ -61,9 +62,17 @@ Les pages HTML restent à la racine, car leur emplacement détermine leur adress
 ### Ajouter un projet
 
 1. Créer le dossier `assets/projets/<id>/` et y déposer les fichiers. L'`id` est court, en minuscules, sans accent ni espace.
-2. Ajouter un bloc à la fin de la liste dans `data/projets.js`. Le mode d'emploi est en haut du fichier.
-3. Ajouter l'adresse du projet dans `sitemap.xml`.
-4. Lancer la vérification.
+2. Préparer le visuel à partir d'une capture d'écran :
+
+   ```bash
+   pip install pillow
+   python outils/vignettes.py <id> capture.png
+   ```
+
+   Le script recadre la capture et crée `visuel.webp` (960 x 600) et `visuel-480.webp` (480 x 300). Le navigateur choisit la bonne taille.
+3. Ajouter un bloc à la fin de la liste dans `data/projets.js`. Le mode d'emploi est en haut du fichier. Le champ `type` vaut `Projet`, `Projet universitaire` ou `Concours` : c'est l'étiquette affichée sur l'image.
+4. Ajouter l'adresse du projet dans `sitemap.xml`.
+5. Lancer la vérification.
 
 ## Vérifier et publier
 
@@ -71,7 +80,7 @@ Les pages HTML restent à la racine, car leur emplacement détermine leur adress
 python outils/verifier.py
 ```
 
-Le script signale les liens cassés, les fichiers manquants ou inutilisés et les projets absents du plan du site.
+Le script signale les liens cassés, les fichiers manquants ou inutilisés, les types inconnus et les projets absents du plan du site. Il ne demande aucune installation.
 
 Le travail se fait sur la branche `develop`. Fusionner `develop` dans `main` et pousser `main` met le site en ligne.
 
