@@ -15,7 +15,7 @@
 
   const p = PROJETS[rang];
   const e = echapper;
-  const url = f => e(encodeURI(f));
+  const url = f => e(encodeURI(cheminProjet(p, f)));
   document.title = `${p.titre} | Nathaël Benoit`;
   document.querySelector('meta[name="description"]').content = p.resume;
   const canonique = document.createElement('link');
@@ -39,7 +39,7 @@
         </div></div><div id="doc-${i}" hidden></div></div>`;
     }
     return `<div class="document"><div class="document-tete">${titre}
-      <a class="bouton bouton-contour" href="${url(d.fichier)}" download>Télécharger<span class="lecteur-seul"> « ${e(d.titre)} »</span></a></div></div>`;
+      <a class="bouton bouton-contour" href="${url(d.fichier)}" download="${e(`${p.id}-${d.fichier}`)}">Télécharger<span class="lecteur-seul"> « ${e(d.titre)} »</span></a></div></div>`;
   };
 
   const voisin = (v, texte, classe) => v

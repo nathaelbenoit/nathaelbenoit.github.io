@@ -24,7 +24,7 @@
     li.className = 'carte';
     li.innerHTML = `
       <div class="carte-visuel">${p.image
-        ? `<img src="${echapper(p.image)}" alt="" width="960" height="600" loading="lazy">`
+        ? `<img src="${echapper(cheminProjet(p, p.image))}" alt="" width="960" height="600" loading="lazy">`
         : dossard(i + 1, p.outils[0])}</div>
       ${p.badge ? `<span class="maillot">${echapper(p.badge)}</span>` : ''}
       <h3><a href="projet.html?id=${encodeURIComponent(p.id)}">${echapper(p.titre)}</a></h3>

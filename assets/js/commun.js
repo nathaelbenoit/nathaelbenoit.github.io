@@ -5,6 +5,9 @@ const echapper = texte => String(texte)
   .replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
   .replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0');
 
+// Adresse d'un fichier de projet : chaque projet a son dossier dans assets/projets/
+const cheminProjet = (projet, fichier) => `assets/projets/${projet.id}/${fichier}`;
+
 // Dossard numéroté, affiché pour les projets sans image
 const dossard = (numero, outil) =>
   `<div class="dossard" aria-hidden="true"><div class="dossard-fond"><span class="dossard-numero">${numero}</span><span class="dossard-outil">${echapper(outil)}</span></div></div>`;

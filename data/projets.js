@@ -1,12 +1,15 @@
 /*
   Source unique des projets du portfolio.
 
-  AJOUTER UN PROJET : copier un bloc { ... }, le coller à la FIN de la liste
-  PROJETS et modifier les champs. Le catalogue, les filtres, la fiche du projet
-  et le tableau des compétences du bilan se mettent à jour tout seuls.
+  AJOUTER UN PROJET
+    1. Créer le dossier assets/projets/<id>/ et y déposer les fichiers du projet.
+    2. Copier un bloc { ... } à la FIN de la liste PROJETS et modifier les champs.
+    3. Lancer : python outils/verifier.py
+  Le catalogue, les filtres, la fiche du projet et le tableau des compétences
+  du bilan se mettent à jour tout seuls.
 
   Champs d'un projet
-    id         identifiant court, sans accent ni espace (utilisé dans l'adresse)
+    id         identifiant court, sans accent ni espace : nom du dossier et adresse
     titre      titre affiché
     annee      1, 2 ou 3 (année de BUT)
     date       date affichée
@@ -19,10 +22,13 @@
     resultat   facultatif : ce qui a été obtenu
     acquis     ce que le projet a apporté
     ac         codes des apprentissages critiques (libellés plus bas)
-    image      facultatif : visuel 960 x 600 dans images/projets/
+    image      facultatif : visuel de 960 x 600 pixels au format WebP
                (sans image, un dossard numéroté est affiché)
     alt        description du visuel
     documents  type : 'pdf', 'video', 'fichiers' ou 'lien'
+               fichier : nom du fichier dans le dossier du projet, ou adresse
+               complète pour un lien
+               affiche : facultatif, image montrée avant la lecture d'une vidéo
 */
 
 const PROJETS = [
@@ -42,9 +48,9 @@ const PROJETS = [
     ],
     acquis: 'Chercher des données fiables, retenir l’essentiel et l’expliquer à l’oral dans une autre langue.',
     ac: ['AC13.04', 'AC13.06'],
-    image: 'images/projets/montreal-1976.webp',
+    image: 'visuel.webp',
     alt: 'Couverture de la présentation : le stade olympique de Montréal et le logo des Jeux de 1976',
-    documents: [{ type: 'pdf', titre: 'Présentation', fichier: 'projets/Projet_Territoire.pdf', taille: '1,2 Mo' }]
+    documents: [{ type: 'pdf', titre: 'Présentation', fichier: 'presentation.pdf', taille: '1,2 Mo' }]
   },
   {
     id: 'economie-haute-vienne',
@@ -61,9 +67,9 @@ const PROJETS = [
     ],
     acquis: 'Traduire une demande en indicateurs et rédiger une synthèse lisible par un non-spécialiste.',
     ac: ['AC13.02', 'AC13.03', 'AC13.04'],
-    image: 'images/projets/economie-haute-vienne.webp',
+    image: 'visuel.webp',
     alt: 'Histogramme de la population de la Haute-Vienne par tranche d’âge en 2021',
-    documents: [{ type: 'pdf', titre: 'Étude', fichier: 'projets/Projet_Economie.pdf', taille: '290 Ko' }]
+    documents: [{ type: 'pdf', titre: 'Étude', fichier: 'etude.pdf', taille: '290 Ko' }]
   },
   {
     id: 'gestion-fichiers',
@@ -81,8 +87,8 @@ const PROJETS = [
     acquis: 'Manipuler les structures de données de Python et partir du besoin du client avant de coder.',
     ac: ['AC11.01', 'AC11.02', 'AC11.03', 'AC11.04', 'AC11.05', 'AC11.06'],
     documents: [
-      { type: 'pdf', titre: 'Compte rendu', fichier: 'projets/Projet_GestionDeFichiers.pdf', taille: '250 Ko' },
-      { type: 'fichiers', titre: 'Fichiers du projet (.rar)', fichier: 'projets/Projet_Gestion-de-fichiers.rar', taille: '1,8 Mo' }
+      { type: 'pdf', titre: 'Compte rendu', fichier: 'compte-rendu.pdf', taille: '250 Ko' },
+      { type: 'fichiers', titre: 'Fichiers du projet (.rar)', fichier: 'fichiers.rar', taille: '1,8 Mo' }
     ]
   },
   {
@@ -100,11 +106,11 @@ const PROJETS = [
     ],
     acquis: 'Automatiser un calcul, concevoir une interface simple et présenter la démarche à l’oral.',
     ac: ['AC11.01', 'AC11.02', 'AC11.03', 'AC11.04'],
-    image: 'images/projets/reporting-vba.webp',
+    image: 'visuel.webp',
     alt: 'Tableau Excel des notes par compétence, avec les moyennes et des graphiques',
     documents: [
-      { type: 'pdf', titre: 'Compte rendu', fichier: 'projets/Projet_AplicationVBA.pdf', taille: '440 Ko' },
-      { type: 'fichiers', titre: 'Classeur Excel (.xlsm)', fichier: 'projets/Projet_AplicationVBA.xlsm', taille: '3,6 Mo' }
+      { type: 'pdf', titre: 'Compte rendu', fichier: 'compte-rendu.pdf', taille: '440 Ko' },
+      { type: 'fichiers', titre: 'Classeur Excel (.xlsm)', fichier: 'classeur.xlsm', taille: '3,6 Mo' }
     ]
   },
   {
@@ -122,9 +128,9 @@ const PROJETS = [
     ],
     acquis: 'Repérer les biais d’une enquête et choisir les indicateurs qui répondent à la question posée.',
     ac: ['AC13.01', 'AC13.02', 'AC13.04', 'AC13.05'],
-    image: 'images/projets/enquete-sport.webp',
+    image: 'visuel.webp',
     alt: 'Tableau de bord de l’enquête : profil des répondants et sports pratiqués',
-    documents: [{ type: 'pdf', titre: 'Synthèse et tableau de bord', fichier: 'projets/Projet_Enquete.pdf', taille: '500 Ko' }]
+    documents: [{ type: 'pdf', titre: 'Synthèse et tableau de bord', fichier: 'synthese.pdf', taille: '500 Ko' }]
   },
   {
     id: 'portfolio',
@@ -141,9 +147,9 @@ const PROJETS = [
     ],
     acquis: 'Synthétiser mon travail et prendre du recul sur mes compétences.',
     ac: [],
-    image: 'images/projets/portfolio.webp',
+    image: 'visuel.webp',
     alt: 'Page d’accueil de l’ancienne version du portfolio',
-    documents: [{ type: 'pdf', titre: 'Captures de l’ancien site', fichier: 'projets/Projet_Portfolio.pdf', taille: '210 Ko' }]
+    documents: [{ type: 'pdf', titre: 'Captures de l’ancien site', fichier: 'captures.pdf', taille: '210 Ko' }]
   },
   {
     id: 'base-selmarin',
@@ -160,11 +166,11 @@ const PROJETS = [
     ],
     acquis: 'Suivre un projet de base de données de bout en bout, de la conception aux tests.',
     ac: ['AC11.01', 'AC11.02', 'AC11.03', 'AC11.04', 'AC11.05', 'AC11.06'],
-    image: 'images/projets/base-selmarin.webp',
+    image: 'visuel.webp',
     alt: 'Interface de l’application : choix d’une requête dans une liste, puis affichage du résultat',
     documents: [
-      { type: 'pdf', titre: 'Compte rendu', fichier: 'projets/Projet_Base_de_donnees.pdf', taille: '570 Ko' },
-      { type: 'fichiers', titre: 'Code SQL et Python (.zip)', fichier: 'projets/Projet_Base_de_donnees.zip', taille: '570 Ko' }
+      { type: 'pdf', titre: 'Compte rendu', fichier: 'compte-rendu.pdf', taille: '570 Ko' },
+      { type: 'fichiers', titre: 'Code SQL et Python (.zip)', fichier: 'code-source.zip', taille: '570 Ko' }
     ]
   },
   {
@@ -183,11 +189,11 @@ const PROJETS = [
     resultat: 'Une prédiction en R fondée sur quatre sous-modèles. Le pouvoir explicatif reste limité, et le rapport détaille pourquoi.',
     acquis: 'Comparer des modèles et reconnaître leurs limites.',
     ac: ['AC12.03', 'AC12.04'],
-    image: 'images/projets/regression-logements.webp',
+    image: 'visuel.webp',
     alt: 'Nuage de points de la valeur foncière des logements dans les petites villes, avec sa droite de régression',
     documents: [
-      { type: 'pdf', titre: 'Rapport', fichier: 'projets/Projet_regression.pdf', taille: '360 Ko' },
-      { type: 'fichiers', titre: 'Fichiers du projet (.rar)', fichier: 'projets/Projet_regression.rar', taille: '80 Ko' }
+      { type: 'pdf', titre: 'Rapport', fichier: 'rapport.pdf', taille: '360 Ko' },
+      { type: 'fichiers', titre: 'Fichiers du projet (.rar)', fichier: 'fichiers.rar', taille: '80 Ko' }
     ]
   },
   {
@@ -205,7 +211,7 @@ const PROJETS = [
     ],
     acquis: 'Observer concrètement la fluctuation d’échantillonnage et l’intérêt de la stratification.',
     ac: ['AC12.01', 'AC12.02', 'AC12.05', 'AC12.06'],
-    documents: [{ type: 'pdf', titre: 'Rapport', fichier: 'projets/Projet_Estimation.pdf', taille: '660 Ko' }]
+    documents: [{ type: 'pdf', titre: 'Rapport', fichier: 'rapport.pdf', taille: '660 Ko' }]
   },
   {
     id: 'concours-dataviz',
@@ -224,12 +230,12 @@ const PROJETS = [
     resultat: 'Meilleure visualisation du BUT de Niort, puis première place nationale devant Grenoble et Dole. Les résultats ont été publiés le 12 juin 2025.',
     acquis: 'Travailler à cinq dans un temps très court et défendre une seule idée claire plutôt qu’une accumulation de chiffres.',
     ac: ['AC11.01', 'AC11.04', 'AC12.02', 'AC12.03', 'AC12.04', 'AC13.02', 'AC13.05', 'AC13.06'],
-    image: 'images/projets/concours-dataviz.webp',
+    image: 'visuel.webp',
     alt: 'Extrait de l’infographie : carte de France de la part des 15-29 ans dans la diagonale du vide',
     documents: [
-      { type: 'pdf', titre: 'Infographie', fichier: 'projets/Projet_concoursDataviz.pdf', taille: '440 Ko' },
-      { type: 'pdf', titre: 'Annonce du podium', fichier: 'projets/Projet_concoursDataviz_victoire.pdf', taille: '4,5 Mo' },
-      { type: 'video', titre: 'Présentation de l’équipe pour la finale nationale', fichier: 'projets/Projet_concoursDataviz.mp4', taille: '21 Mo', affiche: 'images/projets/concours-dataviz-video.webp' }
+      { type: 'pdf', titre: 'Infographie', fichier: 'infographie.pdf', taille: '440 Ko' },
+      { type: 'pdf', titre: 'Annonce du podium', fichier: 'podium.pdf', taille: '4,5 Mo' },
+      { type: 'video', titre: 'Présentation de l’équipe pour la finale nationale', fichier: 'video.mp4', taille: '21 Mo', affiche: 'video-affiche.webp' }
     ]
   },
   {
@@ -247,9 +253,9 @@ const PROJETS = [
     ],
     acquis: 'Lire des documents comptables et mettre en valeur les chiffres utiles à une décision.',
     ac: ['AC13.02', 'AC13.03', 'AC13.04', 'AC13.05'],
-    image: 'images/projets/indicateurs-fleury-michon.webp',
+    image: 'visuel.webp',
     alt: 'Tableau de bord de Fleury Michon LS : activité, résultat et productivité de 2019 à 2022',
-    documents: [{ type: 'pdf', titre: 'Synthèse et tableau de bord', fichier: 'projets/Projet_indicateurs.pdf', taille: '610 Ko' }]
+    documents: [{ type: 'pdf', titre: 'Synthèse et tableau de bord', fichier: 'synthese.pdf', taille: '610 Ko' }]
   },
   {
     id: 'calyxis',
@@ -267,11 +273,11 @@ const PROJETS = [
     resultat: 'Un outil réutilisable : tout nouveau fichier de même structure met à jour le traitement et le tableau de bord. Nous l’avons présenté à l’oral en anglais.',
     acquis: 'Mener un projet complet pour un partenaire réel, de la donnée brute à la présentation.',
     ac: ['AC11.01', 'AC11.02', 'AC11.03', 'AC11.04', 'AC11.05', 'AC11.06', 'AC12.01', 'AC12.02', 'AC12.03', 'AC12.04', 'AC12.05', 'AC12.06', 'AC13.01', 'AC13.02', 'AC13.03', 'AC13.04', 'AC13.05', 'AC13.06'],
-    image: 'images/projets/calyxis.webp',
+    image: 'visuel.webp',
     alt: 'Tableau de bord de l’observatoire MAVIE : carte, professions, sexe et âge des répondants',
     documents: [
-      { type: 'pdf', titre: 'Présentation et tableaux de bord', fichier: 'projets/Projet_final.pdf', taille: '2 Mo' },
-      { type: 'video', titre: 'Tutoriel de l’outil', fichier: 'projets/Projet_final.mp4', taille: '68 Mo', affiche: 'images/projets/calyxis-video.webp' }
+      { type: 'pdf', titre: 'Présentation et tableaux de bord', fichier: 'presentation.pdf', taille: '2 Mo' },
+      { type: 'video', titre: 'Tutoriel de l’outil', fichier: 'video.mp4', taille: '68 Mo', affiche: 'video-affiche.webp' }
     ]
   },
 
@@ -291,11 +297,11 @@ const PROJETS = [
     ],
     acquis: 'Relier une base de données à une interface web et gérer plusieurs types d’utilisateurs.',
     ac: ['AC21.01', 'AC21.03'],
-    image: 'images/projets/site-sncf.webp',
+    image: 'visuel.webp',
     alt: 'Page d’accueil du site Tchoutchou SNCF, avec un graphique du retard moyen par gare',
     documents: [
-      { type: 'pdf', titre: 'Captures du site', fichier: 'projets/webDynamique.pdf', taille: '120 Ko' },
-      { type: 'fichiers', titre: 'Code source (.zip)', fichier: 'projets/webDynamique.zip', taille: '750 Ko' }
+      { type: 'pdf', titre: 'Captures du site', fichier: 'captures.pdf', taille: '120 Ko' },
+      { type: 'fichiers', titre: 'Code source (.zip)', fichier: 'code-source.zip', taille: '750 Ko' }
     ]
   },
   {
@@ -313,9 +319,9 @@ const PROJETS = [
     ],
     acquis: 'Connaître les limites légales à respecter avant d’analyser des données personnelles.',
     ac: ['AC23.02', 'AC23.04', 'AC23.05'],
-    image: 'images/projets/rgpd.webp',
+    image: 'visuel.webp',
     alt: 'Couverture de la présentation : fiche de registre des traitements de données personnelles',
-    documents: [{ type: 'pdf', titre: 'Présentation', fichier: 'projets/Projet_droit.pdf', taille: '370 Ko' }]
+    documents: [{ type: 'pdf', titre: 'Présentation', fichier: 'presentation.pdf', taille: '370 Ko' }]
   },
   {
     id: 'serie-uranium',
@@ -333,11 +339,11 @@ const PROJETS = [
     resultat: 'Une prévision mensuelle de novembre 2025 à décembre 2026, présentée dans une note de quatre pages.',
     acquis: 'Choisir un modèle de prévision sur un critère mesurable et l’expliquer dans une note courte.',
     ac: ['AC22.01', 'AC22.02', 'AC23.01', 'AC23.03'],
-    image: 'images/projets/serie-uranium.webp',
+    image: 'visuel.webp',
     alt: 'Courbe du cours de l’uranium depuis 2011, avec les prévisions des quatorze prochains mois en rouge',
     documents: [
-      { type: 'pdf', titre: 'Note de prévision', fichier: 'projets/SerieTemp.pdf', taille: '950 Ko' },
-      { type: 'fichiers', titre: 'Classeur de calcul (.xlsx)', fichier: 'projets/SerieTemp.xlsx', taille: '360 Ko' }
+      { type: 'pdf', titre: 'Note de prévision', fichier: 'note-prevision.pdf', taille: '950 Ko' },
+      { type: 'fichiers', titre: 'Classeur de calcul (.xlsx)', fichier: 'classeur.xlsx', taille: '360 Ko' }
     ]
   },
   {
@@ -356,8 +362,8 @@ const PROJETS = [
     acquis: 'Comprendre concrètement le rôle d’un entrepôt de données et l’ordonnancement des traitements, que je retrouve dans mon alternance.',
     ac: ['AC21.02', 'AC21.03', 'AC24.02VCOD', 'AC24.03VCOD'],
     documents: [
-      { type: 'pdf', titre: 'Sujet de l’étude de cas', fichier: 'projets/Talend.pdf', taille: '1,3 Mo' },
-      { type: 'fichiers', titre: 'Projet Talend (.zip)', fichier: 'projets/Talend.zip', taille: '5,9 Mo' }
+      { type: 'pdf', titre: 'Sujet de l’étude de cas', fichier: 'sujet.pdf', taille: '1,3 Mo' },
+      { type: 'fichiers', titre: 'Projet Talend (.zip)', fichier: 'projet-talend.zip', taille: '5,9 Mo' }
     ]
   },
   {
@@ -375,11 +381,11 @@ const PROJETS = [
     ],
     acquis: 'Passer d’un besoin métier à un modèle de données cohérent.',
     ac: [],
-    image: 'images/projets/clinique-dentaire.webp',
+    image: 'visuel.webp',
     alt: 'Extrait du modèle conceptuel : patients, actes médicaux, traitements et paiements',
     documents: [
-      { type: 'pdf', titre: 'Compte rendu', fichier: 'projets/ModélisationSID.pdf', taille: '140 Ko' },
-      { type: 'fichiers', titre: 'Modèles et scripts SQL (.zip)', fichier: 'projets/ModélisationSID.zip', taille: '110 Ko' }
+      { type: 'pdf', titre: 'Compte rendu', fichier: 'compte-rendu.pdf', taille: '140 Ko' },
+      { type: 'fichiers', titre: 'Modèles et scripts SQL (.zip)', fichier: 'code-source.zip', taille: '110 Ko' }
     ]
   },
   {
@@ -397,11 +403,11 @@ const PROJETS = [
     ],
     acquis: 'Relier deux environnements bureautiques et automatiser un processus complet.',
     ac: [],
-    image: 'images/projets/vba-apps-script.webp',
+    image: 'visuel.webp',
     alt: 'Tableau de bord : carte des départements d’origine et profil des étudiants',
     documents: [
-      { type: 'pdf', titre: 'Tableau de bord', fichier: 'projets/AppsScript_Excel.pdf', taille: '420 Ko' },
-      { type: 'fichiers', titre: 'Fichiers du projet (.zip)', fichier: 'projets/AppsScript_Excel.zip', taille: '760 Ko' }
+      { type: 'pdf', titre: 'Tableau de bord', fichier: 'tableau-de-bord.pdf', taille: '420 Ko' },
+      { type: 'fichiers', titre: 'Fichiers du projet (.zip)', fichier: 'fichiers.zip', taille: '760 Ko' }
     ]
   },
   {
@@ -420,8 +426,8 @@ const PROJETS = [
     acquis: 'Choisir entre API et scraping, et fiabiliser une collecte automatisée.',
     ac: [],
     documents: [
-      { type: 'pdf', titre: 'Sujet du projet', fichier: 'projets/progWeb.pdf', taille: '300 Ko' },
-      { type: 'fichiers', titre: 'Code source (.zip)', fichier: 'projets/progWeb.zip', taille: '1,7 Mo' }
+      { type: 'pdf', titre: 'Sujet du projet', fichier: 'sujet.pdf', taille: '300 Ko' },
+      { type: 'fichiers', titre: 'Code source (.zip)', fichier: 'code-source.zip', taille: '1,7 Mo' }
     ]
   },
   {
@@ -439,9 +445,9 @@ const PROJETS = [
     ],
     acquis: 'Raconter une formation technique à un public qui ne la connaît pas.',
     ac: ['AC23.02', 'AC23.03', 'AC23.04'],
-    image: 'images/projets/je-filme-ma-formation.webp',
+    image: 'visuel.webp',
     alt: 'Image de la vidéo : trois étudiants travaillent ensemble devant un ordinateur',
-    documents: [{ type: 'video', titre: 'La vidéo du concours', fichier: 'projets/jefilmemaformation.mp4', taille: '54 Mo', affiche: 'images/projets/je-filme-ma-formation.webp' }]
+    documents: [{ type: 'video', titre: 'La vidéo du concours', fichier: 'video.mp4', taille: '54 Mo', affiche: 'visuel.webp' }]
   },
   {
     id: 'sig-mcdonalds',
@@ -458,9 +464,9 @@ const PROJETS = [
     ],
     acquis: 'Utiliser la dimension géographique pour appuyer une décision d’implantation.',
     ac: [],
-    image: 'images/projets/sig-mcdonalds.webp',
+    image: 'visuel.webp',
     alt: 'Carte de France de la densité de restaurants McDonald’s par département',
-    documents: [{ type: 'pdf', titre: 'Rapport et cartes', fichier: 'projets/Projet_SIG.pdf', taille: '1,7 Mo' }]
+    documents: [{ type: 'pdf', titre: 'Rapport et cartes', fichier: 'rapport.pdf', taille: '1,7 Mo' }]
   },
   {
     id: 'metapolis',
@@ -478,11 +484,11 @@ const PROJETS = [
     resultat: 'Une application publique, utilisable directement dans le navigateur.',
     acquis: 'Concevoir une application maintenable, qui combine données locales et services externes.',
     ac: ['AC21.04', 'AC21.05', 'AC24.01VCOD', 'AC24.02VCOD', 'AC24.04VCOD'],
-    image: 'images/projets/metapolis.webp',
+    image: 'visuel.webp',
     alt: 'Page d’accueil de MétaPolis : nombre de villes affichées, population totale et carte',
     documents: [
       { type: 'lien', titre: 'Ouvrir l’application', fichier: 'https://metapolis.streamlit.app' },
-      { type: 'pdf', titre: 'Captures de l’application', fichier: 'projets/Projet_JavaScript.pdf', taille: '910 Ko' }
+      { type: 'pdf', titre: 'Captures de l’application', fichier: 'captures.pdf', taille: '910 Ko' }
     ]
   }
 
