@@ -39,6 +39,7 @@
   }).reverse();
   grille.append(...cartes.map(c => c.li));
 
+  let attenteAdresse;
   function filtrer() {
     const mots = simplifier(q.value).split(/\s+/).filter(Boolean);
     let n = 0;
@@ -63,8 +64,12 @@
     if (type.value) params.set('type', type.value);
     if (outil.value) params.set('outil', outil.value);
     if (q.value.trim()) params.set('q', q.value.trim());
-    const adresse = location.pathname + (params.size ? `?${params}` : '');
-    try { history.replaceState(null, '', adresse); } catch { /* page ouverte sans serveur */ }
+    const adresse = location.pathname + (params.toString() ? `?${params}` : '');
+    // Safari limite le nombre d'écritures : on attend la fin de la saisie
+    clearTimeout(attenteAdresse);
+    attenteAdresse = setTimeout(() => {
+      try { history.replaceState(null, '', adresse); } catch { /* page ouverte sans serveur */ }
+    }, 250);
   }
 
   // État initial lu dans l'adresse

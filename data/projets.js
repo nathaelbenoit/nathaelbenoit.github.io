@@ -94,7 +94,7 @@ const PROJETS = [
     image: 'visuel.webp',
     alt: 'Avant et après : un événement parisien au format JSON, puis les mêmes données rangées dans un tableau CSV',
     documents: [
-      { type: 'pdf', titre: 'Compte rendu', fichier: 'compte-rendu.pdf', taille: '250 Ko' },
+      { type: 'pdf', titre: 'Sujet du projet', fichier: 'sujet.pdf', taille: '250 Ko' },
       { type: 'fichiers', titre: 'Fichiers du projet (.rar)', fichier: 'fichiers.rar', taille: '1,8 Mo' }
     ]
   },
@@ -117,7 +117,7 @@ const PROJETS = [
     image: 'visuel.webp',
     alt: 'Tableau Excel des notes par compétence, avec les moyennes et des graphiques',
     documents: [
-      { type: 'pdf', titre: 'Compte rendu', fichier: 'compte-rendu.pdf', taille: '440 Ko' },
+      { type: 'pdf', titre: 'Tableau de bord et sujet', fichier: 'compte-rendu.pdf', taille: '440 Ko' },
       { type: 'fichiers', titre: 'Classeur Excel (.xlsm)', fichier: 'classeur.xlsm', taille: '3,6 Mo' }
     ]
   },
@@ -180,7 +180,7 @@ const PROJETS = [
     image: 'visuel.webp',
     alt: 'Interface de l’application : import d’un fichier, choix d’une requête et boutons pour afficher chaque table',
     documents: [
-      { type: 'pdf', titre: 'Compte rendu', fichier: 'compte-rendu.pdf', taille: '570 Ko' },
+      { type: 'pdf', titre: 'Compte rendu et sujet', fichier: 'compte-rendu.pdf', taille: '570 Ko' },
       { type: 'fichiers', titre: 'Code SQL et Python (.zip)', fichier: 'code-source.zip', taille: '570 Ko' }
     ]
   },
@@ -409,7 +409,7 @@ const PROJETS = [
     image: 'visuel.webp',
     alt: 'Extrait du modèle conceptuel : patients, actes médicaux, traitements et paiements',
     documents: [
-      { type: 'pdf', titre: 'Compte rendu', fichier: 'compte-rendu.pdf', taille: '140 Ko' },
+      { type: 'pdf', titre: 'Sujet du projet', fichier: 'sujet.pdf', taille: '140 Ko' },
       { type: 'fichiers', titre: 'Modèles et scripts SQL (.zip)', fichier: 'code-source.zip', taille: '110 Ko' }
     ]
   },

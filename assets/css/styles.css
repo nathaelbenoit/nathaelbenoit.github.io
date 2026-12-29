@@ -260,6 +260,8 @@ figcaption { margin-top: .6rem; color: var(--discret); font-size: .975rem; line-
 .document-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
 .document-tete h3 { font-size: 1.35rem; }
 .document-tete .discret { font: 400 1rem/1.4 var(--corps); margin-left: .35rem; }
+/* Les téléphones et tablettes affichent mal un PDF intégré : il reste le bouton Ouvrir */
+@media (hover: none) and (pointer: coarse) { [data-lire] { display: none; } }
 .document iframe { width: 100%; height: min(80vh, 48rem); margin-top: 1rem; border: 1px solid var(--trait); background: #fff; }
 .document video { width: 100%; margin-top: 1rem; aspect-ratio: 16 / 9; background: #000; border-radius: var(--arrondi); }
 .voisins { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.5rem 3.5rem; border-top: 1px solid var(--trait); }
@@ -293,6 +295,7 @@ details.repli > div { padding-bottom: 1.75rem; }
 
 /* ---------- 8. Contact et pied de page ---------- */
 .contact { background: #0f2d30; color: #d4e3e0; }
+[data-theme='dark'] .contact { background: #1d4b4d; }
 .contact h2 { color: #fff; }
 .contact a { color: #fff; }
 .contact :focus-visible { outline-color: var(--jaune); }
