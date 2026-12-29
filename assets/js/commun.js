@@ -8,6 +8,10 @@ const echapper = texte => String(texte)
 // Adresse d'un fichier de projet : chaque projet a son dossier dans assets/projets/
 const cheminProjet = (projet, fichier) => `assets/projets/${projet.id}/${fichier}`;
 
+// Étiquettes posées en haut à gauche de l'image : type du projet, puis distinction éventuelle
+const etiquettes = p => `<p class="etiquettes"><span class="etiquette">${echapper(p.type)}</span>${
+  p.badge ? `<span class="maillot">${echapper(p.badge)}</span>` : ''}</p>`;
+
 // Dossard numéroté, affiché pour les projets sans image
 const dossard = (numero, outil) =>
   `<div class="dossard" aria-hidden="true"><div class="dossard-fond"><span class="dossard-numero">${numero}</span><span class="dossard-outil">${echapper(outil)}</span></div></div>`;

@@ -48,13 +48,14 @@
   page.innerHTML = `<div class="cadre">
     <header class="page-entete">
       <p class="retour"><a href="projets.html">Tous les projets</a></p>
-      ${p.badge ? `<span class="maillot">${e(p.badge)}</span>` : ''}
       <h1>${e(p.titre)}</h1>
       <p class="chapo">${e(p.resume)}</p>
       ${lienExterne ? `<p class="boutons" style="margin-top:1.4rem"><a class="bouton" href="${e(lienExterne.fichier)}" target="_blank" rel="noopener">${e(lienExterne.titre)}<span class="lecteur-seul"> (nouvel onglet)</span></a></p>` : ''}
     </header>
     <article class="fiche">
-      ${p.image ? `<figure class="fiche-visuel"><img src="${url(p.image)}" alt="${e(p.alt || '')}" width="960" height="600"></figure>` : ''}
+      <figure class="fiche-visuel">${p.image
+        ? `<img src="${url(p.image)}" alt="${e(p.alt || '')}" width="960" height="600">`
+        : dossard(rang + 1, p.outils[0])}${etiquettes(p)}</figure>
       <div class="fiche-texte">
         <section><h2>Le besoin</h2><p>${e(p.contexte)}</p></section>
         <section><h2>La démarche</h2>${paragraphes(p.demarche)}</section>
