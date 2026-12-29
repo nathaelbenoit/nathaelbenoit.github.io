@@ -28,11 +28,13 @@ Ouvrir ensuite http://localhost:8000
 ├── experiences.html       Alternance et stages
 ├── bilan.html             Bilan et apprentissages critiques
 ├── 404.html               Page d'erreur
+├── en/                    Les cinq pages en anglais
 ├── data/
-│   └── projets.js         Contenu de tous les projets
+│   ├── projets.js         Contenu de tous les projets
+│   └── projets.en.js      Traduction anglaise des projets
 ├── assets/
 │   ├── css/               Feuille de style
-│   ├── js/                commun.js, puis un script par page (page-*.js)
+│   ├── js/                commun.js, textes.js (interface FR et EN), puis un script par page
 │   ├── fonts/             Police Barlow (licence OFL)
 │   ├── images/            Images du site et logos
 │   ├── documents/         CV et document de stage
@@ -57,7 +59,20 @@ Les pages HTML restent à la racine, car leur emplacement détermine leur adress
 | Remplacer le CV | `assets/documents/cv-nathael-benoit.pdf`, en gardant le même nom. Changer aussi « Version 2025 » dans `index.html` |
 | Remplacer la photo | `assets/images/profil.png` (carrée, 500 px ou plus) |
 | Changer les couleurs | Les variables en haut de `assets/css/styles.css` |
-| Changer le menu ou le pied de page | Les six pages HTML de la racine, où ils sont identiques |
+| Changer le menu ou le pied de page | Les six pages HTML de la racine et les cinq de `en/`, où ils sont identiques |
+
+### Version anglaise
+
+Les deux versions partagent les styles, les scripts, les images et `data/projets.js`. Seuls les textes sont doublés :
+
+| Texte français | Texte anglais |
+|---|---|
+| `index.html`, `projets.html`, `projet.html` | `en/index.html`, `en/projects.html`, `en/project.html` |
+| `experiences.html`, `bilan.html` | `en/experience.html`, `en/review.html` |
+| `data/projets.js` | `data/projets.en.js` |
+| `TEXTES.fr` dans `assets/js/textes.js` | `TEXTES.en`, dans le même fichier |
+
+Toute modification d'un texte français est à reporter en anglais. Un projet sans traduction s'affiche en français, et le script de vérification le signale.
 
 ### Ajouter un projet
 
@@ -71,8 +86,9 @@ Les pages HTML restent à la racine, car leur emplacement détermine leur adress
 
    Le script recadre la capture et crée `visuel.webp` (960 x 600) et `visuel-480.webp` (480 x 300). Le navigateur choisit la bonne taille.
 3. Ajouter un bloc à la fin de la liste dans `data/projets.js`. Le mode d'emploi est en haut du fichier. Le champ `type` vaut `Projet`, `Projet universitaire` ou `Concours` : c'est l'étiquette affichée sur l'image.
-4. Ajouter l'adresse du projet dans `sitemap.xml`.
-5. Lancer la vérification.
+4. Traduire ses textes dans `data/projets.en.js`.
+5. Ajouter ses deux adresses, française et anglaise, dans `sitemap.xml`.
+6. Lancer la vérification.
 
 ## Vérifier et publier
 
@@ -80,7 +96,7 @@ Les pages HTML restent à la racine, car leur emplacement détermine leur adress
 python outils/verifier.py
 ```
 
-Le script signale les liens cassés, les fichiers manquants ou inutilisés, les types inconnus et les projets absents du plan du site. Il ne demande aucune installation.
+Le script signale les liens cassés, les fichiers manquants ou inutilisés, les types inconnus, les traductions manquantes et les projets absents du plan du site. Il ne demande aucune installation.
 
 Le travail se fait sur la branche `develop`. Fusionner `develop` dans `main` et pousser `main` met le site en ligne.
 

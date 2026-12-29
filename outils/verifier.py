@@ -63,8 +63,24 @@ for bloc in blocs:
         if code not in libelles:
             erreurs.append(f"projet « {pid} » : apprentissage critique inconnu, {code}")
 
+# Traduction anglaise : un texte absent s'affiche en français, c'est donc un simple avertissement
+traduction = lire("data/projets.en.js")
+blocs_en = dict(re.findall(r"^  '([a-z0-9-]+)': \{\n(.*?)^  \}", traduction, flags=re.M | re.S))
+for pid, bloc in zip(ids, blocs):
+    if pid not in blocs_en:
+        avertissements.append(f"projet « {pid} » : pas encore traduit dans data/projets.en.js")
+        continue
+    attendus = len(re.findall(r"\{ type: '", bloc))
+    titres = re.search(r"^    documents: \[(.*?)\]", blocs_en[pid], flags=re.M | re.S)
+    if len(re.findall(r"'[^']+'", titres.group(1) if titres else "")) != attendus:
+        erreurs.append(f"projet « {pid} » : {attendus} titre(s) de document attendu(s) dans data/projets.en.js")
+for pid in blocs_en.keys() - set(ids):
+    erreurs.append(f"data/projets.en.js : projet inconnu, {pid}")
+for code in sorted(libelles - set(re.findall(r"^  '(AC[^']+)':", traduction, flags=re.M))):
+    avertissements.append(f"apprentissage critique {code} : pas encore traduit dans data/projets.en.js")
+
 # 2. Pages : liens, images, scripts, ancres et fiches projet
-pages = sorted(RACINE.glob("*.html")) + sorted((RACINE / "pages").glob("*.html"))
+pages = [p for dossier in (RACINE, RACINE / "en", RACINE / "pages") for p in sorted(dossier.glob("*.html"))]
 for page in pages:
     nom = page.relative_to(RACINE).as_posix()
     html = page.read_text(encoding="utf-8")
@@ -78,7 +94,9 @@ for page in pages:
         if not chemin:
             chemin = nom
         elif chemin.startswith("/"):
-            chemin = chemin.lstrip("/") or "index.html"
+            chemin = chemin.lstrip("/")
+            if not chemin or chemin.endswith("/"):  # adresse d'un dossier : sa page index
+                chemin += "index.html"
         else:
             chemin = (page.parent / chemin).resolve().relative_to(RACINE).as_posix()
         utilises.add(chemin)
@@ -86,7 +104,7 @@ for page in pages:
             erreurs.append(f"{nom} : lien cassé, {cible}")
         elif adresse.fragment and f'id="{adresse.fragment}"' not in lire(chemin):
             erreurs.append(f"{nom} : ancre introuvable, {cible}")
-        elif chemin == "projet.html" and adresse.query.startswith("id=") and adresse.query[3:] not in ids:
+        elif chemin in ("projet.html", "en/project.html") and adresse.query.startswith("id=") and adresse.query[3:] not in ids:
             erreurs.append(f"{nom} : projet inconnu, {cible}")
 
 # 3. Feuille de style : polices et images
@@ -105,8 +123,9 @@ for fichier in sorted((RACINE / "assets").rglob("*")):
 # 5. Plan du site
 plan = lire("sitemap.xml")
 for pid in ids:
-    if f"projet.html?id={pid}<" not in plan:
-        erreurs.append(f"sitemap.xml : projet absent, {pid}")
+    for page in ("projet.html", "en/project.html"):
+        if f"/{page}?id={pid}<" not in plan:
+            erreurs.append(f"sitemap.xml : adresse absente, {page}?id={pid}")
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
