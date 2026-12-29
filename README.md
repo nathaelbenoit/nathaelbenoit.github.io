@@ -1,52 +1,39 @@
-# Portfolio Nathaël BENOIT
+# Portfolio de Nathaël Benoit
 
-Portfolio personnel présentant mon parcours en BUT Science des données à l'Université de Poitiers.
+Site en ligne : https://nathaelbenoit.github.io
 
-## Design
+HTML, CSS et JavaScript, sans étape de compilation. Un `git push` sur `main` met le site à jour.
 
-Design moderne et épuré inspiré de portfolios professionnels avec :
-- Navigation sticky one-page
-- Sections clairement définies
-- Gradient coloré pour le hero
-- Cards pour les projets
-- Design 100% responsive
+## Mettre le site à jour
 
-## Technologies
+| Je veux... | Je modifie... |
+|---|---|
+| Ajouter un projet | `data/projets.js` : copier un bloc à la fin de la liste (mode d'emploi en haut du fichier) |
+| Ajouter une période d'alternance | `experiences.html` : copier un `<li>` en haut de la liste `periodes` |
+| Changer les projets phares, l'objectif ou le parcours | `index.html` |
+| Remplacer le CV | Déposer le PDF dans `images/`, puis changer le lien « CV » dans `index.html` |
+| Remplacer la photo | `images/profil.png` (carrée, 500 px ou plus) |
+| Changer les couleurs | Les variables en haut de `styles/styles.css` |
 
-- HTML5
-- CSS3 (Grid, Flexbox, Variables CSS)
-- JavaScript vanilla
-- Font Awesome (icônes)
+Après l'ajout d'un projet, ajouter aussi son adresse dans `sitemap.xml`.
 
-## Structure
+Les visuels des projets font 960 x 600 pixels, au format WebP, dans `images/projets/`. Sans visuel, un dossard numéroté s'affiche.
 
-- **Accueil** : Hero section avec présentation
-- **À propos** : Formation, compétences et passions
-- **Projets** : Liens vers les projets par année
-- **Bilan** : Bilan personnel et objectifs
-- **Contact** : Informations de contact
-
-## Démarrage
-
-Ouvrez simplement `index.html` dans un navigateur ou utilisez un serveur local :
+## Voir le site en local
 
 ```bash
 python -m http.server 8000
 ```
 
-Puis ouvrez http://localhost:8000
+Puis ouvrir http://localhost:8000
 
-## Pages
+## Organisation
 
-- `index.html` - Page principale (one-page)
-- `pages/BUT1.html` - Projets 1ère année
-- `pages/BUT2.html` - Projets 2ème année
-- `pages/BUT3.html` - Projets 3ème année
-- `pages/ExpPro.html` - Expériences professionnelles
-- `pages/Bilan.html` - Bilan détaillé
-- `pages/Contact.html` - Formulaire de contact
-
----
-
-© 2025 Nathaël BENOIT
-
+- `index.html` : accueil
+- `projets.html` : catalogue avec filtres
+- `projet.html?id=...` : fiche d'un projet
+- `experiences.html` : alternance et stages
+- `bilan.html` : bilan et apprentissages critiques
+- `pages/` : redirections depuis les anciennes adresses
+- `projets/` : documents, vidéos et fichiers à télécharger
+- `fonts/` : police Barlow (licence OFL)
