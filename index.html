@@ -1,280 +1,230 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nathaël BENOIT - Portfolio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="./styles/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nathaël Benoit | Portfolio data</title>
+  <meta name="description" content="Étudiant en 3e année de BUT Science des données et alternant data analyst. Projets, alternance et parcours vers une école d’ingénieurs à la rentrée 2027.">
+  <link rel="canonical" href="https://nathaelbenoit.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Nathaël Benoit | Portfolio data">
+  <meta property="og:description" content="Étudiant en 3e année de BUT Science des données et alternant data analyst. Projets, alternance et parcours vers une école d’ingénieurs à la rentrée 2027.">
+  <meta property="og:image" content="https://nathaelbenoit.github.io/images/partage.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/styles.css">
+  <script>
+    // Appliqué avant l'affichage pour éviter un flash : choix enregistré, sinon préférence du système
+    (() => {
+      let theme = null;
+      try { theme = localStorage.getItem('theme'); } catch {}
+      document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <div style="display: flex; align-items: center; gap: 1rem;">
-                <button class="theme-toggle" onclick="toggleTheme()" aria-label="Changer de thème">
-                    <i class="fas fa-moon"></i>
-                </button>
-                <a href="#accueil" class="navbar-brand">NB</a>
-            </div>
-            <button class="mobile-menu-btn" onclick="toggleMenu()">
-                <i class="fas fa-bars"></i>
-            </button>
-            <ul class="navbar-nav">
-                <li><a href="#accueil" class="active">Accueil</a></li>
-                <li><a href="#a-propos">À propos</a></li>
-                <li><a href="#projets">Projets</a></li>
-                <li><a href="#bilan">Bilan</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
 
-    <!-- Hero Section -->
-    <section id="accueil" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1>Bonjour, je suis<br>Nathaël BENOIT</h1>
-                    <p class="subtitle">Étudiant en 2ème année de BUT Science des Données</p>
-                    <p>Passionné par l'analyse de données et les nouvelles technologies, je développe mes compétences à travers divers projets universitaires et personnels.</p>
-                    <div style="display: flex; gap: 1rem; margin-top: 2rem;" class="hero-buttons">
-                        <a href="#projets" class="btn btn-primary">Voir mes projets</a>
-                        <a href="#contact" class="btn btn-outline">Me contacter</a>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <img src="./images/profil.png" alt="Nathaël BENOIT">
-                </div>
-            </div>
+  <header class="barre">
+    <div class="cadre">
+      <a class="marque" href="index.html">Nathaël Benoit</a>
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <ul>
+          <li><a href="projets.html">Projets</a></li>
+          <li><a href="experiences.html">Expériences</a></li>
+          <li><a href="bilan.html">Bilan BUT</a></li>
+          <li><a href="index.html#a-propos">À propos</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="bouton-icone bouton-theme" aria-label="Changer de thème">
+        <svg class="icone-lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icone-soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+      <button type="button" class="bouton-icone bouton-menu" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="ouverture" aria-labelledby="titre-accueil">
+      <div class="cadre ouverture-texte">
+        <div>
+          <h1 id="titre-accueil">Nathaël Benoit</h1>
+          <p class="chapo">Étudiant en 3<sup>e</sup> année de BUT Science des données et alternant au Laboratoire Science et Nature, je transforme des données brutes en outils d’aide à la décision.</p>
+          <p class="chapo"><strong>Prochaine étape&nbsp;:</strong> une école d’ingénieurs dans la data, en alternance, à la rentrée 2027.</p>
+          <div class="boutons">
+            <a class="bouton" href="projets.html">Voir mes projets</a>
+            <a class="bouton bouton-contour" href="#contact">Me contacter</a>
+          </div>
         </div>
+        <div class="portrait"><img src="images/profil.png" alt="Portrait de Nathaël Benoit" width="227" height="228"></div>
+      </div>
+
+      <!-- Parcours en profil d'étape. Le relief est décoratif.
+           Pour déplacer un jalon : --x (position), --y (hauteur du relief), --h (hauteur du mât) -->
+      <div class="etape">
+        <ol class="etape-jalons" aria-label="Mon parcours">
+          <li class="jalon" style="--x:5%;--y:.12;--h:3rem"><a href="#a-propos"><span class="jalon-date">2024</span><span class="jalon-nom">Bac maths et NSI</span></a></li>
+          <li class="jalon" style="--x:20%;--y:.30;--h:3.5rem"><a href="projets.html?annee=1"><span class="jalon-date">Septembre 2024</span><span class="jalon-nom">BUT 1</span></a></li>
+          <li class="jalon jalon-fort" style="--x:40%;--y:.80;--h:4rem"><a href="projet.html?id=concours-dataviz"><span class="jalon-date">Juin 2025</span><span class="jalon-nom">1<sup>re</sup> place nationale dataviz</span></a></li>
+          <li class="jalon" style="--x:57%;--y:.56;--h:4rem"><a href="experiences.html"><span class="jalon-date">Octobre 2025</span><span class="jalon-nom">BUT 2 et alternance</span></a></li>
+          <li class="jalon" style="--x:74%;--y:.62;--h:3rem"><a href="#competences"><span class="jalon-date">Aujourd’hui</span><span class="jalon-nom">BUT 3</span></a></li>
+          <li class="jalon jalon-fin" style="--x:95%;--y:.88;--h:3.5rem"><a href="#contact"><span class="jalon-date">Rentrée 2027</span><span class="jalon-nom">École d’ingénieurs</span></a></li>
+        </ol>
+        <svg class="etape-relief" viewBox="0 0 1200 272" preserveAspectRatio="none" aria-hidden="true">
+          <polygon class="parcouru" points="0,272 0,256 60,239 130,245 180,212 240,190 290,218 350,180 390,122 430,109 480,54 520,103 560,136 600,163 640,144 684,120 740,163 790,174 840,131 888,103 888,272"/>
+          <polygon class="a-venir" points="888,272 888,103 940,136 990,147 1040,98 1090,76 1140,33 1200,44 1200,272"/>
+          <polyline class="crete" points="0,256 60,239 130,245 180,212 240,190 290,218 350,180 390,122 430,109 480,54 520,103 560,136 600,163 640,144 684,120 740,163 790,174 840,131 888,103 940,136 990,147 1040,98 1090,76 1140,33 1200,44"/>
+        </svg>
+      </div>
     </section>
 
-    <!-- À propos Section -->
-    <section id="a-propos" class="section bg-light">
-        <div class="container">
-            <h2 class="section-title">À propos de moi</h2>
-            <div class="about-grid">
-                <div class="about-content">
-                    <h3><i class="fas fa-user"></i> Formation</h3>
-                    <p><strong>BUT Science des Données</strong><br>IUT de Niort - Université de Poitiers</p>
-                    
-                    <h3 class="mt-4"><i class="fas fa-lightbulb"></i> Mon parcours</h3>
-                    <p>Bonjour, je m'appelle <strong>Nathaël BENOIT</strong>. Je suis étudiant en BUT Science des données à l'Université de Poitiers.</p>
-                    <p>Passionné par l'analyse de données et les nouvelles technologies, je m'efforce de développer mes compétences à travers divers projets universitaires et personnels.</p>
-                    <p>Dans cette formation, j'ai acquis des compétences importantes dans certains domaines comme la programmation, les statistiques, et l'utilisation d'outils de data analyse.</p>
-                </div>
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h4><i class="fas fa-code"></i> Compétences</h4>
-                        <ul>
-                            <li>Python, R, SQL</li>
-                            <li>Machine Learning</li>
-                            <li>Statistiques</li>
-                            <li>Power BI</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h4><i class="fas fa-chart-line"></i> Spécialités</h4>
-                        <ul>
-                            <li>Analyse de données</li>
-                            <li>Datavisualisation</li>
-                            <li>Reporting</li>
-                            <li>Data Cleaning</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="tech-tags">
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">R</span>
-                <span class="tech-tag">SQL</span>
-                <span class="tech-tag">Power BI</span>
-                <span class="tech-tag">Excel VBA</span>
-                <span class="tech-tag">Statistiques</span>
-                <span class="tech-tag">MySQL</span>
-                <span class="tech-tag">Git</span>
-            </div>
+    <section class="section" id="projets" aria-labelledby="titre-projets">
+      <div class="cadre">
+        <h2 class="lecteur-seul" id="titre-projets">Projets phares</h2>
+        <div class="victoire">
+          <div>
+            <h2>Première place nationale au Challenge Dataviz 2025</h2>
+            <p class="chapo" style="margin-top:1rem">En une journée et à cinq, nous avons répondu à une question&nbsp;: grandir dans la «&nbsp;diagonale du vide&nbsp;» a-t-il un effet sur les études&nbsp;?</p>
+            <ol class="classement" aria-label="Podium national">
+              <li><span class="rang">1</span><span class="ville">Niort</span><span>notre équipe</span></li>
+              <li><span class="rang">2</span><span class="ville">Grenoble</span></li>
+              <li><span class="rang">3</span><span class="ville">Dole</span></li>
+            </ol>
+            <a class="bouton" href="projet.html?id=concours-dataviz">Découvrir l’infographie</a>
+          </div>
+          <figure>
+            <img src="images/victoire-dataviz.webp" alt="Écran d’annonce du Challenge 2025 : Niort première, à côté de notre infographie" width="1200" height="709" loading="lazy">
+            <figcaption>Annonce des résultats du concours, organisé par les BUT Science des données avec l’Insee.</figcaption>
+          </figure>
         </div>
+
+        <ul class="grille grille-phares">
+          <li class="carte">
+            <div class="carte-visuel"><img src="images/projets/metapolis.webp" alt="" width="960" height="600" loading="lazy"></div>
+            <h3><a href="projet.html?id=metapolis">MétaPolis&nbsp;: comparer les villes françaises</a></h3>
+            <p>Application en ligne qui compare deux villes sur la population, l’emploi, le logement et la météo.</p>
+            <p class="carte-infos">Python, Streamlit, Plotly</p>
+          </li>
+          <li class="carte">
+            <div class="carte-visuel"><img src="images/projets/calyxis.webp" alt="" width="960" height="600" loading="lazy"></div>
+            <h3><a href="projet.html?id=calyxis">Calyxis&nbsp;: comprendre les accidents de la vie courante</a></h3>
+            <p>Outil qui nettoie les données de l’observatoire MAVIE et alimente automatiquement un tableau de bord.</p>
+            <p class="carte-infos">Python, BigQuery, Looker Studio</p>
+          </li>
+          <li class="carte">
+            <div class="carte-visuel"><img src="images/projets/sig-mcdonalds.webp" alt="" width="960" height="600" loading="lazy"></div>
+            <h3><a href="projet.html?id=sig-mcdonalds">Où ouvrir un restaurant&nbsp;? Étude cartographique</a></h3>
+            <p>Cartes de l’implantation des restaurants McDonald’s, de la France entière au Poitou-Charentes.</p>
+            <p class="carte-infos">QGIS, Excel</p>
+          </li>
+          <li class="carte">
+            <div class="carte-visuel"><div class="dossard" aria-hidden="true"><div class="dossard-fond"><span class="dossard-numero">19</span><span class="dossard-outil">Python</span></div></div></div>
+            <h3><a href="projet.html?id=api-webscraping">Météo et formations&nbsp;: collecter des données du web</a></h3>
+            <p>Un tableau de bord météo alimenté par une API et une collecte des formations de l’Onisep.</p>
+            <p class="carte-infos">Python, PHP, JavaScript</p>
+          </li>
+          <li class="carte">
+            <div class="carte-visuel"><div class="dossard" aria-hidden="true"><div class="dossard-fond"><span class="dossard-numero">16</span><span class="dossard-outil">Talend</span></div></div></div>
+            <h3><a href="projet.html?id=etl-talend">Alimenter un entrepôt de ventes avec Talend</a></h3>
+            <p>Chaîne ETL complète qui transforme des fichiers sources en un modèle en étoile.</p>
+            <p class="carte-infos">Talend</p>
+          </li>
+        </ul>
+        <p class="suite"><a class="bouton bouton-contour" href="projets.html">Voir tous les projets</a></p>
+      </div>
     </section>
 
-    <!-- Passion Section -->
-    <section class="section">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-content">
-                    <h3><i class="fas fa-laptop-code"></i> Passion pour l'informatique</h3>
-                    <p>Je me suis intéressé à l'informatique dès tout petit où j'ai été plongé dans les jeux vidéo en jouant avec ma famille et mes amis.</p>
-                    <p>Pendant le Covid-19, j'ai eu le temps de m'amuser à démonter des ordinateurs et des téléphones. C'est ainsi que ma passion pour l'informatique est née.</p>
-                    <p>Pour le bac, j'ai donc choisi les spécialités mathématiques et numérique et sciences de l'informatique pour suivre ma passion.</p>
-                </div>
-                <div class="about-content">
-                    <h3><i class="fas fa-bicycle"></i> Le Cyclisme</h3>
-                    <p>En plus de l'informatique, je suis assez sportif. Je suis passionné par la pratique du vélo en tout genre, que ce soit du vélo de route ou encore du VTT.</p>
-                    <p>Je regarde certaines compétitions de VTT mais surtout le tour de France.</p>
-                    <p>J'essaie de pratiquer tout type de sport le plus souvent possible que ce soit seul ou avec mes amis. Durant l'année, j'ai fait du badminton au sein de l'association sportive de l'université (le SUAPS).</p>
-                </div>
-            </div>
+    <section class="section section-teintee" id="alternance" aria-labelledby="titre-alternance">
+      <div class="cadre alternance">
+        <div class="pile">
+          <div class="logo"><img src="images/LSN-2.png" alt="Laboratoire Science et Nature" width="400" height="151" loading="lazy"></div>
+          <h2 id="titre-alternance">Data analyst en alternance depuis octobre 2025</h2>
+          <p>Le Laboratoire Science et Nature conçoit et fabrique des produits cosmétiques et d’entretien écologiques. Je participe au projet qui fait passer ses équipes des tableaux croisés dynamiques d’Excel à des rapports Power BI interactifs.</p>
+          <p>J’y ai mené mon premier projet jusqu’à sa publication, en échangeant directement avec les équipes métiers.</p>
+          <p><a class="lien-fort" href="experiences.html">Lire le détail de mes missions</a></p>
         </div>
+        <ol class="chaine" aria-label="Mon travail, de la source au rapport">
+          <li><h3>Collecter</h3><p>Créer les flux qui amènent les données dans l’entrepôt, avec Azure Data Factory.</p></li>
+          <li><h3>Fiabiliser</h3><p>Contrôler la qualité et la cohérence des données avant leur utilisation.</p></li>
+          <li><h3>Modéliser</h3><p>Structurer les jeux de données et écrire les mesures en DAX.</p></li>
+          <li><h3>Montrer</h3><p>Concevoir les rapports Power BI, sur ordinateur et sur mobile, puis les ajuster avec leurs utilisateurs.</p></li>
+        </ol>
+      </div>
     </section>
 
-    <!-- Projets Section -->
-    <section id="projets" class="section bg-light">
-        <div class="container">
-            <h2 class="section-title">Mes Projets</h2>
-            <p class="text-center mb-4" style="color: #6b7280; max-width: 700px; margin: 0 auto 3rem;">
-                Découvrez mes réalisations universitaires organisées par année d'étude
-            </p>
-            
-            <div class="projects-grid">
-                <!-- Liens vers les pages de projets -->
-                <div class="project-card">
-                    <div class="project-content">
-                        <span class="project-year">1ère année</span>
-                        <h3>Projets BUT SD 1</h3>
-                        <p>Découvrez mes projets de première année en Science des Données</p>
-                        <div class="project-links">
-                            <a href="./pages/BUT1.html" class="project-link primary">Voir les projets</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-content">
-                        <span class="project-year">2ème année</span>
-                        <h3>Projets BUT SD 2</h3>
-                        <p>Explorez mes réalisations de deuxième année</p><br>
-                        <div class="project-links">
-                            <a href="./pages/BUT2.html" class="project-link primary">Voir les projets</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-content">
-                        <span class="project-year">3ème année</span>
-                        <h3>Projets BUT SD 3</h3>
-                        <p>Découvrez mes projets les plus avancés</p><br>
-                        <div class="project-links">
-                            <a href="./pages/BUT3.html" class="project-link primary">Voir les projets</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-content">
-                        <span class="project-year">Professionnel</span>
-                        <h3>Expériences Professionnelles</h3>
-                        <p>Mon parcours professionnel et mes stages</p>
-                        <div class="project-links">
-                            <a href="./pages/ExpPro.html" class="project-link primary">En savoir plus</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="section" id="competences" aria-labelledby="titre-competences">
+      <div class="cadre">
+        <div class="entete-section">
+          <h2 id="titre-competences">Ce que je sais faire, et où je l’ai fait</h2>
         </div>
+        <dl class="competences">
+          <div><dt>Visualiser</dt><dd>
+            <p><strong>Power BI et DAX</strong>&nbsp;: <a href="experiences.html">alternance</a>, <a href="projet.html?id=concours-dataviz">Challenge Dataviz</a></p>
+            <p><strong>Looker Studio</strong>&nbsp;: <a href="projet.html?id=calyxis">Calyxis</a></p>
+            <p><strong>Plotly et Streamlit</strong>&nbsp;: <a href="projet.html?id=metapolis">MétaPolis</a></p>
+            <p><strong>QGIS</strong>&nbsp;: <a href="projet.html?id=sig-mcdonalds">étude cartographique</a></p></dd></div>
+          <div><dt>Stocker et alimenter</dt><dd>
+            <p><strong>SQL et MySQL</strong>&nbsp;: <a href="projet.html?id=clinique-dentaire">clinique dentaire</a>, <a href="projet.html?id=base-selmarin">Sel marin</a></p>
+            <p><strong>Azure Data Factory</strong>&nbsp;: <a href="experiences.html">alternance</a></p>
+            <p><strong>Talend</strong>&nbsp;: <a href="projet.html?id=etl-talend">entrepôt de ventes</a></p></dd></div>
+          <div><dt>Programmer</dt><dd>
+            <p><strong>Python</strong>&nbsp;: <a href="projet.html?id=api-webscraping">collecte web</a>, <a href="projet.html?id=calyxis">Calyxis</a></p>
+            <p><strong>PHP et JavaScript</strong>&nbsp;: <a href="projet.html?id=site-sncf">régularité des TGV</a></p>
+            <p><strong>VBA et Google Apps Script</strong>&nbsp;: <a href="projet.html?id=vba-apps-script">enquête de satisfaction</a></p></dd></div>
+          <div><dt>Analyser</dt><dd>
+            <p><strong>R et régression</strong>&nbsp;: <a href="projet.html?id=regression-logements">prix des logements</a></p>
+            <p><strong>Échantillonnage</strong>&nbsp;: <a href="projet.html?id=estimation-bretagne">population bretonne</a></p>
+            <p><strong>Séries temporelles</strong>&nbsp;: <a href="projet.html?id=serie-uranium">cours de l’uranium</a></p></dd></div>
+          <div><dt>Et aussi</dt><dd>
+            <p>Machine learning, SAS, Git, anglais (niveau B1).</p></dd></div>
+        </dl>
+      </div>
     </section>
 
-    <!-- Bilan Section -->
-    <section id="bilan" class="section">
-        <div class="container">
-            <h2 class="section-title">Mon Bilan Personnel</h2>
-            <p class="text-center mb-4" style="color: #6b7280; max-width: 700px; margin: 0 auto 3rem;">
-                Cette année en BUT Science des Données représente un nouveau départ passionnant dans mon parcours académique et professionnel.
-            </p>
-            
-            <div class="bilan-grid">
-                <div class="bilan-card">
-                    <h3><i class="fas fa-route"></i> Mon parcours</h3>
-                    <p>Après mon Bac, j'ai entrepris ce BUT Science des Données avec l'envie d'apprendre et de me spécialiser dans l'analyse de données...</p>
-                </div>
-                
-                <div class="bilan-card">
-                    <h3><i class="fas fa-trophy"></i> Mes réussites</h3>
-                    <p>Cette année a été riche en apprentissages. J'ai pu progresser dans plein de domaines...</p>
-                </div>
-                
-                <div class="bilan-card">
-                    <h3><i class="fas fa-rocket"></i> Projets futurs</h3>
-                    <p>Mon objectif est d'approfondir mes compétences et de participer à des projets innovants dans le domaine de la data science...</p>
-                </div>
-                
-                <div class="bilan-card">
-                    <h3><i class="fas fa-briefcase"></i> Opportunités</h3>
-                    <p>Je suis intéressé par les opportunités professionnelles qui me permettront d'appliquer mes connaissances...</p>
-                </div>
-            </div>
-            
-            <div class="text-center mt-4">
-                <a href="./pages/Bilan.html" class="btn btn-secondary">Lire le bilan complet</a>
-            </div>
+    <section class="section section-teintee" id="a-propos" aria-labelledby="titre-a-propos">
+      <div class="cadre a-propos">
+        <figure><img src="images/velo.webp" alt="Deux vélos arrêtés au milieu d’une rivière, en forêt" width="1400" height="788" loading="lazy"></figure>
+        <div class="pile">
+          <h2 id="titre-a-propos">Hors écran, je roule</h2>
+          <p>Route ou VTT, je pratique le vélo sous toutes ses formes. Je suis quelques compétitions de VTT, et surtout le Tour de France. J’ai aussi joué au badminton avec l’association sportive de l’université.</p>
+          <p>Côté informatique, tout a commencé par les jeux vidéo en famille et entre amis. Pendant le Covid-19, j’ai démonté des ordinateurs et des téléphones pour comprendre leur fonctionnement. J’ai ensuite choisi les spécialités mathématiques et NSI au lycée, puis le BUT Science des données à Niort.</p>
+          <p><a class="lien-fort" href="bilan.html">Lire mon bilan du BUT</a></p>
         </div>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section bg-light">
-        <div class="container">
-            <h2 class="section-title">Me Contacter</h2>
-            <p class="text-center mb-4" style="color: #6b7280; max-width: 700px; margin: 0 auto 3rem;">
-                N'hésitez pas à me contacter pour toute opportunité ou question !
-            </p>
-            
-            <div class="contact-grid">
-                <div class="contact-card">
-                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                    <h3>Email</h3>
-                    <a href="mailto:benoitnathael@gmail.com">benoitnathael@gmail.com</a>
-                </div>
-                
-                <div class="contact-card">
-                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
-                    <h3>Téléphone</h3>
-                    <p>+33 6 27 28 77 19</p>
-                </div>
-                
-                <div class="contact-card">
-                    <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
-                    <h3>LinkedIn</h3>
-                    <a href="https://www.linkedin.com/in/nathael-benoit/" target="_blank">linkedin.com/in/nathael-benoit</a>
-                </div>
-
-                <div class="contact-card">
-                    <div class="contact-icon"><i class="fab fa-github"></i></div>
-                    <h3>GitHub</h3>
-                    <a href="https://github.com/nathaelbenoit" target="_blank">github.com/nathaelbenoit</a>
-                </div>
-                
-                <!--<div class="contact-card">
-                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-                    <h3>Adresse</h3>
-                    <p>Niort, France</p>
-                </div>-->
-            </div> 
-            
-            <div class="cv-download">
-                <h3>Télécharger mon CV</h3>
-                <p style="color: #6b7280; margin-bottom: 1.5rem;">Retrouvez l'ensemble de mon parcours et de mes compétences</p>
-                <a href="./images/CV Nathaël-BENOIT 2025.pdf" target="_blank" class="btn btn-secondary"><i class="fas fa-download"></i> Télécharger le CV</a>
-            </div>
-            </div>
+    <section class="section contact" id="contact" aria-labelledby="titre-contact">
+      <div class="cadre contact-grille">
+        <div class="pile">
+          <h2 id="titre-contact">Parlons de la prochaine étape</h2>
+          <p class="chapo">Vous représentez une école d’ingénieurs, ou une entreprise qui cherche un alternant en data pour la rentrée 2027&nbsp;? Écrivez-moi.</p>
+          <div class="boutons" style="margin-top:1.6rem">
+            <a class="bouton" href="mailto:benoitnathael@gmail.com">M’écrire un e-mail</a>
+          </div>
         </div>
+        <dl class="contact-liste">
+          <div><dt>E-mail</dt><dd><a href="mailto:benoitnathael@gmail.com">benoitnathael@gmail.com</a></dd></div>
+          <div><dt>Téléphone</dt><dd><a href="tel:+33627287719">06 27 28 77 19</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/nathael-benoit/" target="_blank" rel="noopener">nathael-benoit</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/nathaelbenoit" target="_blank" rel="noopener">nathaelbenoit</a></dd></div>
+          <div><dt>CV</dt><dd><a href="images/CV%20Nathaël-BENOIT%202025.pdf" target="_blank" rel="noopener">Version 2025 (PDF)</a></dd></div>
+        </dl>
+      </div>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <nav class="footer-nav">
-                <a href="#accueil">Accueil</a>
-                <a href="#a-propos">À propos</a>
-                <a href="#projets">Projets</a>
-                <a href="#bilan">Bilan</a>
-                <a href="#contact">Contact</a>
-            </nav>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Nathaël BENOIT - Tous droits réservés</p>
-            </div>
-        </div>
-    </footer>
-    <script src="./scripts/script.js"></script>
+  <footer class="pied">
+    <div class="cadre">
+      <p>© <span data-annee>2026</span> Nathaël Benoit</p>
+      <p><a href="index.html#contact">Me contacter</a></p>
+    </div>
+  </footer>
+
+  <script src="scripts/commun.js"></script>
 </body>
 </html>
