@@ -128,15 +128,16 @@ sup { font-size: .62em; line-height: 0; }
 .portrait { width: clamp(9rem, 17vw, 13rem); background: var(--fond-2); border-radius: var(--arrondi); overflow: hidden; }
 .portrait img { width: 100%; }
 
-.etape { position: relative; height: 24rem; margin-top: 0; }
-.etape-relief { position: absolute; inset: auto 0 0; width: 100%; height: 15rem; }
+/* --haut : hauteur du relief, partagée par le dessin et les jalons pour qu'ils restent sur la crête */
+.etape { --haut: clamp(13rem, 18vw, 20rem); position: relative; height: calc(var(--haut) + 9rem); }
+.etape-relief { position: absolute; inset: auto 0 0; width: 100%; height: var(--haut); }
 .etape-relief .parcouru { fill: var(--relief); }
 .etape-relief .a-venir { fill: var(--relief-2); }
 .etape-relief .crete { fill: none; stroke: var(--encre); stroke-width: 3; vector-effect: non-scaling-stroke; }
 .etape-jalons { position: absolute; inset: 0; z-index: 1; }
 /* --x : position horizontale ; --y : hauteur du relief à cet endroit ; --h : hauteur du mât */
-.jalon { position: absolute; left: var(--x); bottom: calc(var(--y) * 15rem); padding-bottom: var(--h); }
-.jalon::before { content: ''; position: absolute; left: 0; bottom: 0; width: 2px; height: calc(var(--h) + 3.1rem); background: var(--encre); }
+.jalon { position: absolute; left: var(--x); bottom: calc(var(--y) * var(--haut)); padding-bottom: var(--h); }
+.jalon::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--encre); }
 .jalon::after { content: ''; position: absolute; left: -5px; bottom: -6px; width: 12px; height: 12px; border: 2px solid var(--encre); border-radius: 50%; background: var(--fond); }
 .jalon a { display: block; padding: 0 .5rem 0 .75rem; color: var(--encre); text-decoration: none; }
 .jalon a:hover .jalon-nom { text-decoration: underline; text-underline-offset: .15em; }
@@ -298,23 +299,23 @@ details.repli > div { padding-bottom: 1.75rem; }
 .contact-liste { border-top: 1px solid #47696a; }
 .contact-liste > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding-block: .8rem; border-bottom: 1px solid #47696a; }
 .contact-liste dd { color: #fff; font-weight: 500; }
+.contact-liste a { display: inline-block; padding-block: .3rem; margin-block: -.3rem; }
 .pied { padding-block: 1.5rem; background: #0b2123; color: #a9c2be; }
 .pied .cadre { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
-.pied a { color: #dbe8e5; }
+.pied a { display: inline-block; padding-block: .3rem; color: #dbe8e5; }
 
-/* ---------- 9. Petits écrans ---------- */
-@media (max-width: 960px) {
-  /* Le profil devient un parcours vertical */
-  .etape { height: auto; margin-top: 2.5rem; }
-  .etape-relief { position: static; height: 7rem; margin-top: 1.5rem; }
-  .etape-jalons { position: relative; inset: auto; margin-left: calc(var(--marge) + 8px); padding-right: var(--marge); border-left: 3px solid var(--relief); }
-  .jalon, .jalon-fin { position: relative; left: auto; right: auto; bottom: auto; padding: 0 0 1.25rem 1.25rem; text-align: left; }
-  .jalon:last-child { padding-bottom: 0; }
-  .jalon::before { display: none; }
-  .jalon::after, .jalon-fin::after { left: -9px; right: auto; top: .9rem; bottom: auto; width: 14px; height: 14px; }
-  .jalon a, .jalon-fin a { display: inline-block; padding: .2rem 0; }
-  .jalon-nom { white-space: normal; }
-  .jalon-fort .jalon-nom, .jalon-fort .jalon-date { margin-left: 0; }
+/* ---------- 9. Petits écrans ----------
+   Seuils en em : 68.75em = 1100 px, 60em = 960, 53.75em = 860, 47.5em = 760, 40em = 640.
+   La mise en page s'adapte ainsi aussi quand le visiteur agrandit le texte de son navigateur. */
+@media (max-width: 68.75em) {
+  /* Profil d'étape : libellés sur deux lignes, et temps fort placé au-dessus de son voisin */
+  .jalon a { max-width: 15vw; }
+  .jalon-nom { font-size: 1.2rem; white-space: normal; }
+  .jalon-fort { padding-bottom: calc(var(--h) + 2rem); }
+  .jalon-fort a, .jalon-fin a { max-width: none; }
+}
+
+@media (max-width: 60em) {
   .victoire, .alternance, .a-propos, .contact-grille { grid-template-columns: minmax(0, 1fr); }
   .grille-phares > *, .grille-phares > :nth-child(-n+2) { grid-column: span 3; }
   .fiche, .entreprise { grid-template-columns: minmax(0, 1fr); }
@@ -324,7 +325,7 @@ details.repli > div { padding-bottom: 1.75rem; }
   .entreprise > aside { position: static; }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
   .barre .cadre { gap: .6rem; }
   .bouton-menu { display: grid; order: 3; }
   .menu { position: absolute; inset: 100% 0 auto; display: none; padding: .5rem var(--marge) 1rem; background: var(--fond); border-bottom: 1px solid var(--trait); }
@@ -335,7 +336,21 @@ details.repli > div { padding-bottom: 1.75rem; }
   .menu a[aria-current] { box-shadow: none; text-decoration: underline; text-decoration-thickness: 3px; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 47.5em) {
+  /* Le profil d'étape pivote : le temps descend, le relief avance vers la droite */
+  .etape { --haut: min(34vw, 12rem); height: 33rem; margin-top: 2.5rem; }
+  .etape-relief { inset: 0 auto auto 0; width: 33rem; max-width: none; transform-origin: 0 0; transform: rotate(90deg) translateY(-100%); }
+  .jalon, .jalon-fin { left: calc(var(--y) * var(--haut)); right: auto; top: var(--x); bottom: auto; padding: 0 0 0 1.35rem; text-align: left; transform: translateY(-50%); }
+  .jalon::before, .jalon-fin::before { left: 0; right: auto; top: calc(50% - 1px); bottom: auto; width: 1.35rem; height: 2px; }
+  .jalon::after, .jalon-fin::after { left: -6px; right: auto; top: calc(50% - 6px); bottom: auto; }
+  .jalon-fort::after { left: -8px; top: calc(50% - 8px); }
+  .jalon a, .jalon-fin a { max-width: none; padding: .2rem 1rem .2rem .45rem; }
+  .jalon-nom { font-size: 1.35rem; }
+  .jalon-fort .jalon-nom { display: inline-block; margin-left: -.45rem; }
+  .jalon-fort .jalon-date { margin-left: 0; }
+}
+
+@media (max-width: 40em) {
   .ouverture-texte { grid-template-columns: minmax(0, 1fr); }
   .portrait { order: -1; width: 7rem; }
   .grille-phares { grid-template-columns: minmax(0, 1fr); }
