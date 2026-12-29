@@ -82,6 +82,7 @@ main:focus { outline: 0; }
 .entete-section { display: grid; gap: .9rem; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
 .chapo { font-size: 1.2rem; line-height: 1.5; }
 .discret { color: var(--discret); }
+.insecable { white-space: nowrap; }
 .pile > * + * { margin-top: 1rem; }
 .espace, .pile > .espace { margin-top: 1.4rem; }
 
