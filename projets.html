@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projets | Nathaël Benoit</title>
+  <meta name="description" content="Tous mes projets de BUT Science des données : visualisation, bases de données, programmation et statistiques.">
+  <link rel="canonical" href="https://nathaelbenoit.github.io/projets.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Projets | Nathaël Benoit">
+  <meta property="og:description" content="Tous mes projets de BUT Science des données : visualisation, bases de données, programmation et statistiques.">
+  <meta property="og:image" content="https://nathaelbenoit.github.io/images/partage.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/styles.css">
+  <script>
+    // Appliqué avant l'affichage pour éviter un flash : choix enregistré, sinon préférence du système
+    (() => {
+      let theme = null;
+      try { theme = localStorage.getItem('theme'); } catch {}
+      document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="barre">
+    <div class="cadre">
+      <a class="marque" href="index.html">Nathaël Benoit</a>
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <ul>
+          <li><a href="projets.html" aria-current="page">Projets</a></li>
+          <li><a href="experiences.html">Expériences</a></li>
+          <li><a href="bilan.html">Bilan BUT</a></li>
+          <li><a href="index.html#a-propos">À propos</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="bouton-icone bouton-theme" aria-label="Changer de thème">
+        <svg class="icone-lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icone-soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+      <button type="button" class="bouton-icone bouton-menu" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="cadre">
+      <header class="page-entete">
+        <h1>Mes projets</h1>
+        <p class="chapo">Tous mes travaux de BUT Science des données, du plus récent au plus ancien.</p>
+      </header>
+      <noscript><p class="chapo">Cette page a besoin de JavaScript pour afficher les projets. Vous pouvez aussi <a href="index.html#contact">me contacter</a>.</p></noscript>
+      <form class="filtres" role="search" aria-label="Filtrer les projets">
+        <fieldset>
+          <legend>Année</legend>
+          <div class="segments">
+            <label><input type="radio" name="annee" value="" checked><span>Toutes</span></label>
+            <label><input type="radio" name="annee" value="1"><span>BUT 1</span></label>
+            <label><input type="radio" name="annee" value="2"><span>BUT 2</span></label>
+            <label><input type="radio" name="annee" value="3"><span>BUT 3</span></label>
+          </div>
+        </fieldset>
+        <div class="filtre-outil">
+          <label class="titre-champ" for="outil">Outil</label>
+          <select class="champ" id="outil" name="outil"><option value="">Tous les outils</option></select>
+        </div>
+        <div class="filtre-texte">
+          <label class="titre-champ" for="q">Rechercher</label>
+          <input class="champ" type="search" id="q" name="q" placeholder="Insee, carte, API..." autocomplete="off">
+        </div>
+      </form>
+      <div class="bilan-filtres">
+        <p role="status" data-compteur></p>
+        <button type="button" class="bouton-texte" data-effacer hidden>Effacer les filtres</button>
+      </div>
+      <h2 class="lecteur-seul">Liste des projets</h2>
+      <ul class="grille"></ul>
+      <div class="vide" hidden>
+        <div data-vide-but3><p class="chapo">Les projets de BUT 3 arrivent.</p><p>Je les ajouterai au fil de l’année. En attendant, mon <a href="experiences.html">alternance</a> montre mon travail le plus récent.</p></div>
+        <div data-vide-autre><p class="chapo">Aucun projet ne correspond à ces filtres.</p><p>Essayez un autre mot ou effacez les filtres.</p></div>
+      </div>
+    </div>
+    <div class="section"></div>
+  </main>
+
+  <footer class="pied">
+    <div class="cadre">
+      <p>© <span data-annee>2026</span> Nathaël Benoit</p>
+      <p><a href="index.html#contact">Me contacter</a></p>
+    </div>
+  </footer>
+
+  <script src="data/projets.js"></script>
+  <script src="scripts/commun.js"></script>
+  <script src="scripts/projets.js"></script>
+</body>
+</html>
