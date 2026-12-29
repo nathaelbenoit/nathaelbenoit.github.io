@@ -5,7 +5,8 @@
     1. Créer le dossier assets/projets/<id>/ et y déposer les fichiers du projet.
     2. Préparer le visuel : python outils/vignettes.py <id> <capture.png>
     3. Copier un bloc { ... } à la FIN de la liste PROJETS et modifier les champs.
-    4. Lancer : python outils/verifier.py
+    4. Traduire ses textes dans data/projets.en.js.
+    5. Ajouter ses adresses dans sitemap.xml, puis lancer : python outils/verifier.py
   Le catalogue, les filtres, la fiche du projet et le tableau des compétences
   du bilan se mettent à jour tout seuls.
 

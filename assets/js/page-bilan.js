@@ -9,10 +9,10 @@
       const projets = PROJETS.filter(p => p.ac.includes(c));
       if (!projets.length) return '';
       return `<tr><th scope="row" class="code">${c}</th><td>${echapper(APPRENTISSAGES[c])}</td><td>${projets
-        .map(p => `<a href="projet.html?id=${encodeURIComponent(p.id)}">${echapper(p.titre)}</a>`).join('<br>')}</td></tr>`;
+        .map(p => `<a href="${lienProjet(p)}">${echapper(p.titre)}</a>`).join('<br>')}</td></tr>`;
     }).join('');
-    return `<details class="bloc-competence"${ouvert}><summary><h3>Compétence ${numero}\u00a0: ${echapper(nom.toLowerCase())}</h3></summary>
-      <table class="tableau"><thead><tr><th scope="col">Code</th><th scope="col">Apprentissage critique</th><th scope="col">Projets</th></tr></thead>
+    return `<details class="bloc-competence"${ouvert}><summary><h3>${echapper(TEXTES.competence(numero, nom))}</h3></summary>
+      <table class="tableau"><thead><tr>${TEXTES.colonnes.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>
       <tbody>${lignes}</tbody></table></details>`;
   }).join('');
 })();

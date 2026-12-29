@@ -118,6 +118,7 @@ main:focus { outline: 0; }
 .menu a[aria-current] { color: var(--encre); font-weight: 600; box-shadow: inset 0 -3px 0 var(--vert); border-radius: 0; }
 .bouton-icone { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--trait); border-radius: var(--arrondi); background: transparent; color: var(--encre); cursor: pointer; }
 .bouton-icone:hover { background: var(--fond-2); }
+.bouton-langue { font-weight: 600; line-height: 1; text-decoration: none; }
 .bouton-icone svg { width: 1.3rem; height: 1.3rem; }
 .bouton-menu { display: none; }
 .icone-soleil, [data-theme='dark'] .icone-lune { display: none; }
@@ -252,6 +253,7 @@ figcaption { margin-top: .6rem; color: var(--discret); font-size: .975rem; line-
 .fiche-texte section + section { margin-top: 2.25rem; }
 .fiche-texte h2 { margin-bottom: .7rem; font-size: 1.9rem; }
 .fiche-texte p + p { margin-top: .8rem; }
+.note-documents { margin-bottom: 1rem; }
 .fiche-resultat { padding: 1.25rem 1.4rem; background: var(--fond-2); border-radius: var(--arrondi); }
 .fiche-infos { border-top: 2px solid var(--encre); }
 .fiche-infos > div { padding-block: .85rem; border-bottom: 1px solid var(--trait); }
@@ -340,7 +342,7 @@ details.repli > div { padding-bottom: 1.75rem; }
 }
 
 @media (max-width: 53.75em) {
-  .barre .cadre { gap: .6rem; }
+  .barre .cadre { gap: .4rem; }
   .bouton-menu { display: grid; order: 3; }
   .menu { position: absolute; inset: 100% 0 auto; display: none; padding: .5rem var(--marge) 1rem; background: var(--fond); border-bottom: 1px solid var(--trait); }
   .menu.ouvert { display: block; }

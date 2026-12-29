@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nathaël Benoit | Data portfolio</title>
+  <meta name="description" content="Third-year BUT Data Science student and work-study data analyst in France. Projects, work experience and path towards an engineering school in autumn 2027.">
+  <link rel="canonical" href="https://nathaelbenoit.github.io/en/">
+  <link rel="alternate" hreflang="fr" href="https://nathaelbenoit.github.io/">
+  <link rel="alternate" hreflang="en" href="https://nathaelbenoit.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://nathaelbenoit.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Nathaël Benoit | Data portfolio">
+  <meta property="og:description" content="Third-year BUT Data Science student and work-study data analyst in France. Projects, work experience and path towards an engineering school in autumn 2027.">
+  <meta property="og:image" content="https://nathaelbenoit.github.io/assets/images/partage-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/images/icone-180.png">
+  <link rel="preload" href="../assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script>
+    // Appliqué avant l'affichage pour éviter un flash : choix enregistré, sinon préférence du système
+    (() => {
+      let theme = null;
+      try { theme = localStorage.getItem('theme'); } catch {}
+      document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <!-- Fiche lue par les moteurs de recherche -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nathaël Benoit",
+    "url": "https://nathaelbenoit.github.io/",
+    "image": "https://nathaelbenoit.github.io/assets/images/profil.png",
+    "jobTitle": "Work-study data analyst",
+    "worksFor": { "@type": "Organization", "name": "Laboratoire Science et Nature" },
+    "knowsAbout": ["Power BI", "DAX", "SQL", "Python", "Azure Data Factory", "Data visualisation"],
+    "sameAs": ["https://www.linkedin.com/in/nathael-benoit/", "https://github.com/nathaelbenoit"]
+  }
+  </script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Skip to content</a>
+
+  <header class="barre">
+    <div class="cadre">
+      <a class="marque" href="index.html">Nathaël Benoit</a>
+      <nav class="menu" id="menu" aria-label="Main navigation">
+        <ul>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="experience.html">Experience</a></li>
+          <li><a href="review.html">Degree review</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="bouton-icone bouton-langue" href="../index.html" hreflang="fr" lang="fr">FR<span class="lecteur-seul">, version française</span></a>
+      <button type="button" class="bouton-icone bouton-theme" aria-label="Change theme">
+        <svg class="icone-lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icone-soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+      <button type="button" class="bouton-icone bouton-menu" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <section class="ouverture" aria-labelledby="titre-accueil">
+      <div class="cadre ouverture-texte">
+        <div>
+          <h1 id="titre-accueil">Nathaël Benoit</h1>
+          <p class="chapo">I am in the third year of a BUT in Data Science, a three-year French bachelor’s degree, and I work at Laboratoire Science et Nature on a work-study contract. I turn raw data into tools that support decisions.</p>
+          <p class="chapo"><strong>Next step:</strong> a French engineering school (master’s level) in data, on a work-study basis, from autumn 2027.</p>
+          <div class="boutons">
+            <a class="bouton" href="projects.html">See my projects</a>
+            <a class="bouton bouton-contour" href="#contact">Contact me</a>
+          </div>
+        </div>
+        <div class="portrait"><img src="../assets/images/profil.png" alt="Portrait of Nathaël Benoit" width="227" height="228"></div>
+      </div>
+
+      <!-- Parcours en profil d'étape : mêmes positions que dans index.html -->
+      <div class="etape">
+        <ol class="etape-jalons" aria-label="My path so far">
+          <li class="jalon" style="--x:5%;--y:.12;--h:3rem"><a href="#about"><span class="jalon-date">2024</span><span class="jalon-nom">Baccalauréat</span></a></li>
+          <li class="jalon" style="--x:20%;--y:.30;--h:3.5rem"><a href="projects.html?annee=1"><span class="jalon-date">September 2024</span><span class="jalon-nom">BUT year 1</span></a></li>
+          <li class="jalon jalon-fort" style="--x:40%;--y:.80;--h:4rem"><a href="project.html?id=concours-dataviz"><span class="jalon-date">June 2025</span><span class="jalon-nom">National dataviz winner</span></a></li>
+          <li class="jalon" style="--x:57%;--y:.56;--h:4rem"><a href="experience.html"><span class="jalon-date">October 2025</span><span class="jalon-nom">Year 2, work-study</span></a></li>
+          <li class="jalon" style="--x:74%;--y:.62;--h:3rem"><a href="#skills"><span class="jalon-date">Today</span><span class="jalon-nom">Year 3</span></a></li>
+          <li class="jalon jalon-fin" style="--x:95%;--y:.88;--h:3.5rem"><a href="#contact"><span class="jalon-date">Autumn 2027</span><span class="jalon-nom">Engineering school</span></a></li>
+        </ol>
+        <svg class="etape-relief" viewBox="0 0 1200 272" preserveAspectRatio="none" aria-hidden="true">
+          <polygon class="parcouru" points="0,272 0,256 60,239 130,245 180,212 240,190 290,218 350,180 390,122 430,109 480,54 520,103 560,136 600,163 640,144 684,120 740,163 790,174 840,131 888,103 888,272"/>
+          <polygon class="a-venir" points="888,272 888,103 940,136 990,147 1040,98 1090,76 1140,33 1200,44 1200,272"/>
+          <polyline class="crete" points="0,256 60,239 130,245 180,212 240,190 290,218 350,180 390,122 430,109 480,54 520,103 560,136 600,163 640,144 684,120 740,163 790,174 840,131 888,103 940,136 990,147 1040,98 1090,76 1140,33 1200,44"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="titre-projets">
+      <div class="cadre">
+        <h2 class="lecteur-seul" id="titre-projets">Featured projects</h2>
+        <div class="victoire">
+          <div>
+            <h2>First place nationally in the 2025 Dataviz Challenge</h2>
+            <p class="chapo espace">In one day, our team of five answered one question: does growing up in the “empty diagonal”, a sparsely populated strip that crosses France, affect young people’s education?</p>
+            <ol class="classement" aria-label="National podium">
+              <li><span class="rang">1</span><span class="ville">Niort</span><span>our team</span></li>
+              <li><span class="rang">2</span><span class="ville">Grenoble</span></li>
+              <li><span class="rang">3</span><span class="ville">Dole</span></li>
+            </ol>
+            <a class="bouton" href="project.html?id=concours-dataviz">See the infographic</a>
+          </div>
+          <figure>
+            <p class="etiquettes"><span class="etiquette">Competition</span></p>
+            <img src="../assets/images/victoire-dataviz.webp" alt="Screen announcing the 2025 Challenge results: Niort first, next to our infographic" width="1200" height="709" loading="lazy">
+            <figcaption>Results of the competition, run by the BUT Data Science departments with Insee, the French statistics office.</figcaption>
+          </figure>
+        </div>
+
+        <ul class="grille grille-phares">
+          <li class="carte">
+            <div class="carte-visuel"><img src="../assets/projets/metapolis/visuel.webp" srcset="../assets/projets/metapolis/visuel-480.webp 480w, ../assets/projets/metapolis/visuel.webp 960w" sizes="(max-width: 60em) 92vw, 46vw" alt="" width="960" height="600" loading="lazy"><p class="etiquettes"><span class="etiquette">University project</span></p></div>
+            <h3><a href="project.html?id=metapolis">MétaPolis: comparing French cities</a></h3>
+            <p>An online application that compares two cities on population, employment, housing and weather.</p>
+            <p class="carte-infos">Python, Streamlit, Plotly</p>
+          </li>
+          <li class="carte">
+            <div class="carte-visuel"><img src="../assets/projets/calyxis/visuel.webp" srcset="../assets/projets/calyxis/visuel-480.webp 480w, ../assets/projets/calyxis/visuel.webp 960w" sizes="(max-width: 40em) 92vw, 46vw" alt="" width="960" height="600" loading="lazy"><p class="etiquettes"><span class="etiquette">University project</span></p></div>
+            <h3><a href="project.html?id=calyxis">Calyxis: understanding everyday accidents</a></h3>
+            <p>A tool that cleans the data of the MAVIE observatory and feeds a dashboard automatically.</p>
+            <p class="carte-infos">Python, BigQuery, Looker Studio</p>
+          </li>
+          <li class="carte">
+            <div class="carte-visuel"><img src="../assets/projets/sig-mcdonalds/visuel.webp" srcset="../assets/projets/sig-mcdonalds/visuel-480.webp 480w, ../assets/projets/sig-mcdonalds/visuel.webp 960w" sizes="(max-width: 40em) 92vw, (max-width: 60em) 46vw, 380px" alt="" width="960" height="600" loading="lazy"><p class="etiquettes"><span class="etiquette">University project</span></p></div>
+            <h3><a href="project.html?id=sig-mcdonalds">Where to open a restaurant? A mapping study</a></h3>
+            <p>Maps of McDonald’s restaurants, from the whole of France down to Poitou-Charentes.</p>
+            <p class="carte-infos">QGIS, Excel</p>
+          </li>
+          <li class="carte">
+            <div class="carte-visuel"><img src="../assets/projets/api-webscraping/visuel.webp" srcset="../assets/projets/api-webscraping/visuel-480.webp 480w, ../assets/projets/api-webscraping/visuel.webp 960w" sizes="(max-width: 40em) 92vw, (max-width: 60em) 46vw, 380px" alt="" width="960" height="600" loading="lazy"><p class="etiquettes"><span class="etiquette">University project</span></p></div>
+            <h3><a href="project.html?id=api-webscraping">Weather and degrees: collecting data from the web</a></h3>
+            <p>A weather dashboard fed by an API, and a collection of courses from the Onisep website.</p>
+            <p class="carte-infos">Python, PHP, JavaScript</p>
+          </li>
+          <li class="carte">
+            <div class="carte-visuel"><img src="../assets/projets/etl-talend/visuel.webp" srcset="../assets/projets/etl-talend/visuel-480.webp 480w, ../assets/projets/etl-talend/visuel.webp 960w" sizes="(max-width: 40em) 92vw, (max-width: 60em) 46vw, 380px" alt="" width="960" height="600" loading="lazy"><p class="etiquettes"><span class="etiquette">Project</span></p></div>
+            <h3><a href="project.html?id=etl-talend">Loading a sales data warehouse with Talend</a></h3>
+            <p>A complete ETL pipeline that turns source files into a star schema.</p>
+            <p class="carte-infos">Talend</p>
+          </li>
+        </ul>
+        <p class="suite"><a class="bouton bouton-contour" href="projects.html">See all projects</a></p>
+      </div>
+    </section>
+
+    <section class="section section-teintee" id="work-study" aria-labelledby="titre-alternance">
+      <div class="cadre alternance">
+        <div class="pile">
+          <div class="logo"><img src="../assets/images/logos/laboratoire-science-et-nature.png" alt="Laboratoire Science et Nature" width="400" height="151" loading="lazy"></div>
+          <h2 id="titre-alternance">Work-study data analyst since October 2025</h2>
+          <p>Laboratoire Science et Nature designs and makes eco-friendly cosmetics and cleaning products. I am part of the project that is moving its teams from Excel pivot tables to interactive Power BI reports.</p>
+          <p>I took my first project there all the way to publication, working directly with the business teams.</p>
+          <p><a class="lien-fort" href="experience.html">Read more about my work</a></p>
+        </div>
+        <ol class="chaine" aria-label="My work, from source to report">
+          <li><h3>Collect</h3><p>Build the pipelines that bring data into the warehouse, with Azure Data Factory.</p></li>
+          <li><h3>Check</h3><p>Control the quality and consistency of the data before it is used.</p></li>
+          <li><h3>Model</h3><p>Structure the datasets and write the measures in DAX.</p></li>
+          <li><h3>Show</h3><p>Design Power BI reports for desktop and mobile, then refine them with their users.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="titre-competences">
+      <div class="cadre">
+        <div class="entete-section">
+          <h2 id="titre-competences">What I can do, and where I have done it</h2>
+        </div>
+        <dl class="competences">
+          <div><dt>Visualise</dt><dd>
+            <p><strong>Power BI and DAX</strong>: <a href="experience.html">work-study</a>, <a href="project.html?id=concours-dataviz">Dataviz Challenge</a></p>
+            <p><strong>Looker Studio</strong>: <a href="project.html?id=calyxis">Calyxis</a></p>
+            <p><strong>Plotly and Streamlit</strong>: <a href="project.html?id=metapolis">MétaPolis</a></p>
+            <p><strong>QGIS</strong>: <a href="project.html?id=sig-mcdonalds">mapping study</a></p></dd></div>
+          <div><dt>Store and load</dt><dd>
+            <p><strong>SQL with MySQL and Oracle</strong>: <a href="project.html?id=base-selmarin">sea salt</a>, <a href="project.html?id=clinique-dentaire">dental clinic</a></p>
+            <p><strong>Azure Data Factory</strong>: <a href="experience.html">work-study</a></p>
+            <p><strong>Talend</strong>: <a href="project.html?id=etl-talend">sales data warehouse</a></p></dd></div>
+          <div><dt>Code</dt><dd>
+            <p><strong>Python</strong>: <a href="project.html?id=api-webscraping">web data collection</a>, <a href="project.html?id=calyxis">Calyxis</a></p>
+            <p><strong>PHP and JavaScript</strong>: <a href="project.html?id=site-sncf">train punctuality</a></p>
+            <p><strong>VBA and Google Apps Script</strong>: <a href="project.html?id=vba-apps-script">satisfaction survey</a></p></dd></div>
+          <div><dt>Analyse</dt><dd>
+            <p><strong>R and regression</strong>: <a href="project.html?id=regression-logements">house prices</a></p>
+            <p><strong>Sampling</strong>: <a href="project.html?id=estimation-bretagne">population of Brittany</a></p>
+            <p><strong>Time series</strong>: <a href="project.html?id=serie-uranium">price of uranium</a></p></dd></div>
+          <div><dt>Also</dt><dd>
+            <p>Machine learning, SAS, Git, English (B1 level).</p></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section-teintee" id="about" aria-labelledby="titre-a-propos">
+      <div class="cadre a-propos">
+        <figure><img src="../assets/images/velo.webp" alt="Two bikes standing in the middle of a river, in a forest" width="1100" height="619" loading="lazy"></figure>
+        <div class="pile">
+          <h2 id="titre-a-propos">Away from the screen, I ride</h2>
+          <p>On the road or on a mountain bike, I enjoy every kind of cycling. I follow some mountain bike races and, above all, the Tour de France. I have also played badminton with the university sports club.</p>
+          <p>As for computers, it all started with video games, with family and friends. During the Covid-19 pandemic, I took computers and phones apart to understand how they worked. I then specialised in maths and computer science at high school, before joining the BUT in Data Science in Niort.</p>
+          <p><a class="lien-fort" href="review.html">Read my degree review</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="titre-contact">
+      <div class="cadre contact-grille">
+        <div class="pile">
+          <h2 id="titre-contact">Let’s talk about the next step</h2>
+          <p class="chapo">Do you represent an engineering school, or a company looking for a work-study data student for autumn 2027? Please get in touch.</p>
+          <div class="boutons espace">
+            <a class="bouton" href="mailto:benoitnathael@gmail.com">Email me</a>
+          </div>
+        </div>
+        <dl class="contact-liste">
+          <div><dt>Email</dt><dd><a href="mailto:benoitnathael@gmail.com">benoitnathael@<wbr>gmail.com</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+33627287719">+33 6 27 28 77 19</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/nathael-benoit/" target="_blank" rel="noopener">nathael-benoit</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/nathaelbenoit" target="_blank" rel="noopener">nathaelbenoit</a></dd></div>
+          <div><dt>CV</dt><dd><a href="../assets/documents/cv-nathael-benoit.pdf" target="_blank" rel="noopener">2025, in French (PDF)</a></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="cadre">
+      <p>© <span data-annee>2026</span> Nathaël Benoit</p>
+      <ul class="pied-liens">
+        <li><a href="mailto:benoitnathael@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/nathael-benoit/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/nathaelbenoit" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../assets/js/textes.js"></script>
+  <script src="../assets/js/commun.js"></script>
+</body>
+</html>

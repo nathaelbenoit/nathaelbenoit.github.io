@@ -1,4 +1,5 @@
-/* Comportements communs à toutes les pages : thème, menu mobile, année du pied de page. */
+/* Comportements communs à toutes les pages : thème, langue, menu mobile, année du pied de page.
+   Les textes affichés sont dans textes.js. */
 
 // Protège le texte inséré dans la page et ajoute les espaces insécables du français
 const echapper = texte => String(texte)
@@ -6,7 +7,10 @@ const echapper = texte => String(texte)
   .replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0');
 
 // Adresse d'un fichier de projet : chaque projet a son dossier dans assets/projets/
-const cheminProjet = (projet, fichier) => `assets/projets/${projet.id}/${fichier}`;
+const cheminProjet = (projet, fichier) => `${RACINE}assets/projets/${projet.id}/${fichier}`;
+
+// Adresse de la fiche d'un projet, dans la langue de la page
+const lienProjet = p => `${TEXTES.pageProjet}?id=${encodeURIComponent(p.id)}`;
 
 // Vignette d'un projet, en deux tailles : le navigateur choisit selon la place disponible
 const vignette = p => {
@@ -15,7 +19,7 @@ const vignette = p => {
 };
 
 // Étiquettes posées en haut à gauche de l'image : type du projet, puis distinction éventuelle
-const etiquettes = p => `<p class="etiquettes"><span class="etiquette">${echapper(p.type)}</span>${
+const etiquettes = p => `<p class="etiquettes"><span class="etiquette">${echapper(TEXTES.types[p.type] || p.type)}</span>${
   p.badge ? `<span class="maillot">${echapper(p.badge)}</span>` : ''}</p>`;
 
 // Dossard numéroté, affiché pour les projets sans image
@@ -27,7 +31,7 @@ const dossard = (numero, outil) =>
   const boutonTheme = document.querySelector('.bouton-theme');
   const nommerTheme = () => {
     boutonTheme.setAttribute('aria-label',
-      racine.dataset.theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre');
+      racine.dataset.theme === 'dark' ? TEXTES.themeClair : TEXTES.themeSombre);
     // Couleur de la barre du navigateur sur téléphone
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(racine).getPropertyValue('--fond').trim();
   };
@@ -38,6 +42,13 @@ const dossard = (numero, outil) =>
     try { localStorage.setItem('theme', racine.dataset.theme); } catch { /* stockage bloqué : le choix vaut pour la page */ }
     nommerTheme();
   });
+
+  // Le changement de langue garde le projet ouvert ou les filtres en cours
+  const boutonLangue = document.querySelector('.bouton-langue');
+  const adresseLangue = boutonLangue.getAttribute('href');
+  const suivreAdresse = () => boutonLangue.setAttribute('href', adresseLangue + location.search);
+  suivreAdresse();
+  ['pointerenter', 'pointerdown', 'focus', 'click'].forEach(ev => boutonLangue.addEventListener(ev, suivreAdresse));
 
   const boutonMenu = document.querySelector('.bouton-menu');
   const menu = document.querySelector('.menu');

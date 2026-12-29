@@ -12,15 +12,15 @@
   const simplifier = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, "'");
 
   // Remplit une liste déroulante, de la valeur la plus fréquente à la plus rare
-  const remplir = (liste, valeurs) => {
+  const remplir = (liste, valeurs, nommer = v => v) => {
     const usages = {};
     valeurs.forEach(v => { usages[v] = (usages[v] || 0) + 1; });
     Object.keys(usages)
       .sort((a, b) => usages[b] - usages[a] || a.localeCompare(b, 'fr'))
-      .forEach(v => liste.add(new Option(`${v} (${usages[v]})`, v)));
+      .forEach(v => liste.add(new Option(`${nommer(v)} (${usages[v]})`, v)));
     return usages;
   };
-  const types = remplir(type, PROJETS.map(p => p.type));
+  const types = remplir(type, PROJETS.map(p => p.type), v => TEXTES.types[v] || v);
   const outils = remplir(outil, PROJETS.flatMap(p => p.outils));
 
   // Du plus récent au plus ancien ; le numéro du dossard suit l'ordre chronologique
@@ -31,10 +31,10 @@
       <div class="carte-visuel">${p.image
         ? vignette(p)
         : dossard(i + 1, p.outils[0])}${etiquettes(p)}</div>
-      <h3><a href="projet.html?id=${encodeURIComponent(p.id)}">${echapper(p.titre)}</a></h3>
+      <h3><a href="${lienProjet(p)}">${echapper(p.titre)}</a></h3>
       <p>${echapper(p.resume)}</p>
-      <p class="carte-infos">BUT ${p.annee}, ${echapper(p.date.toLowerCase())}<br>${echapper(p.outils.join(', '))}</p>`;
-    const texte = simplifier([p.titre, p.resume, p.contexte, p.demarche.join(' '), p.outils.join(' '), p.date, p.type].join(' '));
+      <p class="carte-infos">${echapper(TEXTES.annee(p))}<br>${echapper(p.outils.join(', '))}</p>`;
+    const texte = simplifier([p.titre, p.resume, p.contexte, p.demarche.join(' '), p.outils.join(' '), p.date, TEXTES.types[p.type]].join(' '));
     return { p, li, texte };
   }).reverse();
   grille.append(...cartes.map(c => c.li));
@@ -52,7 +52,7 @@
       if (visible) n++;
     });
     const actif = Boolean(annee.value || type.value || outil.value || q.value.trim());
-    compteur.textContent = n === 0 ? 'Aucun projet' : `${n} projet${n > 1 ? 's' : ''}`;
+    compteur.textContent = TEXTES.compteur(n);
     effacer.hidden = !actif;
     vide.hidden = n > 0;
     const attente = annee.value === '3' && !PROJETS.some(p => p.annee === 3);
