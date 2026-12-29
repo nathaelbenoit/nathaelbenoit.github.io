@@ -242,7 +242,7 @@ figcaption { margin-top: .6rem; color: var(--discret); font-size: .975rem; line-
 .retour { margin-bottom: 1rem; }
 .fiche { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 2.5rem clamp(2rem, 6vw, 5rem); align-items: start; padding-bottom: clamp(3rem, 7vw, 5rem); }
 .fiche-visuel, .fiche-texte { grid-column: 1; }
-.fiche > .fiche-infos { grid-column: 2; grid-row: 1 / span 2; }
+.fiche > .fiche-infos { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 6rem; }
 .fiche-visuel { position: relative; }
 .fiche-visuel .dossard { aspect-ratio: 16 / 10; }
 .fiche-visuel img { width: 100%; border: 1px solid var(--trait); border-radius: var(--arrondi); }
@@ -285,9 +285,12 @@ figcaption { margin-top: .6rem; color: var(--discret); font-size: .975rem; line-
 details.repli { margin-top: 2.5rem; border-block: 1px solid var(--trait); }
 details.repli summary { padding-block: 1.1rem; color: var(--encre); font: 700 1.5rem/1.2 var(--titre); cursor: pointer; }
 details.repli > div { padding-bottom: 1.75rem; }
-.bloc-competence + .bloc-competence { margin-top: 2.75rem; }
-.bloc-competence h3 { margin-bottom: .9rem; font-size: 1.75rem; }
-.tableau { width: 100%; border-collapse: collapse; border-top: 2px solid var(--encre); line-height: 1.45; }
+.bloc-competence { border-top: 2px solid var(--encre); }
+.bloc-competence summary { padding-block: 1.1rem; color: var(--encre); cursor: pointer; }
+.bloc-competence summary::marker { font-size: 1.2rem; }
+.bloc-competence h3 { display: inline; font-size: 1.6rem; }
+.bloc-competence[open] { padding-bottom: 2.25rem; }
+.tableau { width: 100%; border-collapse: collapse; border-top: 1px solid var(--trait); line-height: 1.45; }
 .tableau th, .tableau td { padding: .75rem 1rem .75rem 0; border-bottom: 1px solid var(--trait); text-align: left; vertical-align: top; }
 .tableau thead th { color: var(--encre); font-weight: 600; }
 .tableau tbody th { width: 8.5rem; }
@@ -307,7 +310,8 @@ details.repli > div { padding-bottom: 1.75rem; }
 .contact-liste dd { color: #fff; font-weight: 500; }
 .contact-liste a { display: inline-block; padding-block: .3rem; margin-block: -.3rem; }
 .pied { padding-block: 1.5rem; background: #0b2123; color: #a9c2be; }
-.pied .cadre { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+.pied .cadre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; }
+.pied-liens { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 .pied a { display: inline-block; padding-block: .3rem; color: #dbe8e5; }
 
 /* ---------- 9. Petits écrans ----------
@@ -325,7 +329,7 @@ details.repli > div { padding-bottom: 1.75rem; }
   .victoire, .alternance, .a-propos, .contact-grille { grid-template-columns: minmax(0, 1fr); }
   .grille-phares > *, .grille-phares > :nth-child(-n+2) { grid-column: span 3; }
   .fiche, .entreprise { grid-template-columns: minmax(0, 1fr); }
-  .fiche > .fiche-infos { grid-column: 1; grid-row: auto; order: -1; }
+  .fiche > .fiche-infos { grid-column: 1; grid-row: auto; order: -1; position: static; }
   .fiche > .fiche-visuel { order: -2; }
   .fiche-infos { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0 1.5rem; }
   .entreprise > aside { position: static; }

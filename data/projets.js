@@ -170,7 +170,7 @@ const PROJETS = [
     equipe: ['Paul Babin'],
     outils: ['SQL', 'MySQL', 'Python'],
     resume: 'Conception d’une base de données et d’une application Python pour l’alimenter et l’interroger.',
-    contexte: 'Transformer des fichiers de données en une base structurée, utilisable sans écrire de SQL.',
+    contexte: 'Cas d’étude « Les sauniers de l’île de Ré » : informatiser les approvisionnements et les ventes d’une coopérative de sel marin, avec un outil utilisable sans écrire de SQL.',
     demarche: [
       'Nous avons conçu le modèle logique, créé les tables et contrôlé leurs relations dans phpMyAdmin.',
       'Nous avons ensuite développé une interface en Python : import de fichiers CSV, requêtes prêtes à l’emploi et saisie de requêtes personnalisées.'
@@ -397,12 +397,12 @@ const PROJETS = [
     date: 'Décembre 2025',
     type: 'Projet',
     equipe: ['Paul Babin'],
-    outils: ['SQL'],
+    outils: ['SQL', 'Oracle'],
     resume: 'Modélisation et création d’une base pour gérer patients, soins, paiements et équipements.',
-    contexte: 'Structurer toutes les informations nécessaires à la gestion d’une clinique dentaire.',
+    contexte: 'Cas d’étude : la clinique dentaire Dentissimo souhaite moderniser sa gestion et réunir toutes ses informations dans une base de données Oracle.',
     demarche: [
       'Nous avons analysé les besoins, puis identifié les entités et leurs relations dans un modèle conceptuel.',
-      'Nous avons créé la base en SQL avec ses contraintes d’intégrité, un jeu de données et des requêtes d’exploitation.'
+      'Nous avons créé la base Oracle en SQL avec ses contraintes d’intégrité, un jeu de données et des requêtes d’exploitation.'
     ],
     acquis: 'Passer d’un besoin métier à un modèle de données cohérent.',
     ac: [],
