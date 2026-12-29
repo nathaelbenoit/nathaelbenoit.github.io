@@ -1,0 +1,15 @@
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Éditeurs
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+
+# Fichiers temporaires d'Office
+~$*

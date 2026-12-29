@@ -1,0 +1,11 @@
+# Mêmes fins de ligne sur Windows, macOS et Linux
+* text=auto eol=lf
+
+*.pdf binary
+*.zip binary
+*.rar binary
+*.xlsx binary
+*.xlsm binary
+*.mp4 binary
+*.webp binary
+*.woff2 binary

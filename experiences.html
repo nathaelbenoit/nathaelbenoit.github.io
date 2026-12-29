@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expériences | Nathaël Benoit</title>
+  <meta name="description" content="Alternance de data analyst au Laboratoire Science et Nature et stage informatique au CERFRANCE Poitou-Charentes.">
+  <link rel="canonical" href="https://nathaelbenoit.github.io/experiences.html">
+  <link rel="alternate" hreflang="fr" href="https://nathaelbenoit.github.io/experiences.html">
+  <link rel="alternate" hreflang="en" href="https://nathaelbenoit.github.io/en/experience.html">
+  <link rel="alternate" hreflang="x-default" href="https://nathaelbenoit.github.io/experiences.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Expériences | Nathaël Benoit">
+  <meta property="og:description" content="Alternance de data analyst au Laboratoire Science et Nature et stage informatique au CERFRANCE Poitou-Charentes.">
+  <meta property="og:image" content="https://nathaelbenoit.github.io/assets/images/partage.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/icone-180.png">
+  <link rel="preload" href="assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    // Appliqué avant l'affichage pour éviter un flash : choix enregistré, sinon préférence du système
+    (() => {
+      let theme = null;
+      try { theme = localStorage.getItem('theme'); } catch {}
+      document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="barre">
+    <div class="cadre">
+      <a class="marque" href="index.html">Nathaël Benoit</a>
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <ul>
+          <li><a href="projets.html">Projets</a></li>
+          <li><a href="experiences.html" aria-current="page">Expériences</a></li>
+          <li><a href="bilan.html">Bilan BUT</a></li>
+          <li><a href="index.html#a-propos">À propos</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="bouton-icone bouton-langue" href="en/experience.html" hreflang="en" lang="en">EN<span class="lecteur-seul">, English version</span></a>
+      <button type="button" class="bouton-icone bouton-theme" aria-label="Changer de thème">
+        <svg class="icone-lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icone-soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+      <button type="button" class="bouton-icone bouton-menu" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <div class="cadre">
+      <header class="page-entete">
+        <h1>Mes expériences</h1>
+        <p class="chapo">Une alternance dans la data, précédée de deux stages en informatique.</p>
+      </header>
+    </div>
+
+    <section class="section section-teintee" id="lsn" aria-labelledby="titre-lsn">
+      <div class="cadre entreprise">
+        <aside>
+          <div class="logo"><img src="assets/images/logos/laboratoire-science-et-nature.png" alt="Laboratoire Science et Nature" width="400" height="151"></div>
+          <dl class="fiche-infos">
+            <div><dt>Poste</dt><dd>Data analyst en alternance</dd></div>
+            <div><dt>Depuis</dt><dd>Octobre 2025</dd></div>
+            <div><dt>Entreprise</dt><dd>Environ 240 salariés</dd></div>
+            <div><dt>Outils</dt><dd>Power BI, DAX, Azure Data Factory</dd></div>
+            <div><dt>Tuteurs en entreprise</dt><dd>Julien Chouteau et Frédéric Talbot</dd></div>
+            <div><dt>Tuteur pédagogique</dt><dd>Amin Mesmoudi</dd></div>
+          </dl>
+        </aside>
+        <div>
+          <h2 id="titre-lsn">Alternance au Laboratoire Science et Nature</h2>
+          <div class="pile espace">
+            <p>Créé en 1972, le Laboratoire Science et Nature est une entreprise à mission. Il conçoit et fabrique des produits cosmétiques et d’entretien écologiques, sous des marques comme Body Nature, Centifolia ou Guérande Cosmétiques.</p>
+            <p>Je travaille au pôle data du service informatique, sur le projet DATAVIZ. Son but&nbsp;: remplacer les anciens tableaux de suivi Excel par des rapports Power BI plus clairs, pour faciliter les décisions de chaque service.</p>
+          </div>
+          <!-- Pour ajouter une période : copier un <li> et le placer en haut de la liste -->
+          <ol class="periodes">
+            <li><p class="quand">Avril et mai 2026</p><div><h3>Gagner en autonomie</h3>
+              <p>J’ai fait évoluer les rapports de Guérande Cosmétiques après une deuxième phase de tests, puis passé en revue les derniers points avec les utilisateurs.</p>
+              <p>En parallèle, j’ai mis à jour des flux de données existants et préparé les données des prochains projets de visualisation.</p></div></li>
+            <li><p class="quand">Février 2026</p><div><h3>Améliorer avec les utilisateurs</h3>
+              <p>J’ai analysé les retours des utilisateurs et retravaillé les rapports&nbsp;: calculs, lisibilité des indicateurs et filtres.</p>
+              <p>J’ai aussi créé mes premiers flux complets dans Azure Data Factory, de la création des tables jusqu’à Power BI, et conçu une version mobile pour les commerciaux.</p></div></li>
+            <li><p class="quand">Décembre 2025</p><div><h3>Publier une première version</h3>
+              <p>J’ai livré la première version des rapports de Guérande Cosmétiques, avec la gestion des droits d’accès. J’ai préparé et animé avec Julien Chouteau la réunion de présentation aux équipes.</p>
+              <p>Cette période m’a appris à repérer et à résoudre des problèmes de qualité de données.</p></div></li>
+            <li><p class="quand">Octobre 2025</p><div><h3>Découvrir l’entreprise</h3>
+              <p>J’ai découvert le fonctionnement de l’entreprise, ses flux de données et son entrepôt de données, puis pris en main le projet DATAVIZ.</p>
+              <p>J’ai aussi gagné en aisance pour échanger avec des collègues de tous les métiers.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cerfrance" aria-labelledby="titre-cerfrance">
+      <div class="cadre entreprise">
+        <aside>
+          <div class="logo"><img src="assets/images/logos/cerfrance.png" alt="CERFRANCE Poitou-Charentes" width="790" height="316" loading="lazy"></div>
+          <dl class="fiche-infos">
+            <div><dt>Poste</dt><dd>Stagiaire, systèmes et réseaux</dd></div>
+            <div><dt>Dates</dt><dd>Janvier 2021 et juin 2022</dd></div>
+            <div><dt>Entreprise</dt><dd>680 collaborateurs</dd></div>
+            <div><dt>Encadrement</dt><dd>Mathieu Picard et Arnaud Rossignol</dd></div>
+          </dl>
+        </aside>
+        <div class="pile">
+          <h2 id="titre-cerfrance">Stages au CERFRANCE Poitou-Charentes</h2>
+          <p>Le CERFRANCE est une association de conseil et d’expertise comptable. J’y ai fait mon premier stage d’observation en 2021, au service informatique, puis un second en juin 2022.</p>
+          <p>En 2022, j’ai réinitialisé 104 téléphones en autonomie et participé à la réception, à l’enregistrement et au rangement de 465 ordinateurs portables. J’ai aussi restauré des postes avec le logiciel Acronis, nettoyé l’ordinateur d’un client et découvert la création de sites web.</p>
+          <p>J’ai appris à expliquer un sujet technique avec des mots simples, à respecter des procédures et à tenir un planning. Ma timidité m’empêchait parfois de demander de l’aide. C’est un point sur lequel j’ai beaucoup progressé depuis.</p>
+          <p><a class="bouton bouton-contour" href="assets/documents/stage-cerfrance-2022.pdf" target="_blank" rel="noopener">Lire le document de stage (PDF)</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="cadre">
+      <p>© <span data-annee>2026</span> Nathaël Benoit</p>
+      <ul class="pied-liens">
+        <li><a href="mailto:benoitnathael@gmail.com">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/nathael-benoit/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/nathaelbenoit" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="assets/js/textes.js"></script>
+  <script src="assets/js/commun.js"></script>
+</body>
+</html>

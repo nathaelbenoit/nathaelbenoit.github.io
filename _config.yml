@@ -1,0 +1,6 @@
+# Réglages de GitHub Pages.
+# Ces fichiers restent dans le dépôt mais ne sont pas publiés sur le site.
+# Les dossiers qui commencent par « _ », comme _archives, sont exclus d'office.
+exclude:
+  - README.md
+  - outils
