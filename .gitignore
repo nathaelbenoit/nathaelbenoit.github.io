@@ -13,3 +13,6 @@ __pycache__/
 
 # Fichiers temporaires d'Office
 ~$*
+
+# Photos d'origine, gardées sur le poste : des tiers y sont reconnaissables
+_originaux/

@@ -131,7 +131,7 @@ main:focus { outline: 0; }
 .ouverture h1 { font-size: clamp(3.4rem, 10vw, 7.25rem); line-height: .88; }
 .ouverture .chapo { margin-top: 1.4rem; max-width: 46ch; font-size: clamp(1.2rem, 2vw, 1.4rem); }
 .ouverture .boutons { margin-top: 1.75rem; }
-.portrait { width: clamp(9rem, 17vw, 13rem); background: var(--fond-2); border-radius: var(--arrondi); overflow: hidden; }
+.portrait { width: clamp(12rem, 24vw, 19rem); }
 .portrait img { width: 100%; }
 
 /* --haut : hauteur du relief, partagée par le dessin et les jalons pour qu'ils restent sur la crête */
@@ -186,8 +186,14 @@ figcaption { margin-top: .6rem; color: var(--discret); font-size: .975rem; line-
 .competences strong { color: var(--encre); font-weight: 600; }
 
 /* À propos */
-.a-propos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(1.75rem, 5vw, 4rem); align-items: center; }
-.a-propos figure img { width: 100%; border-radius: var(--arrondi); }
+.hors-ecran { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem clamp(1.5rem, 4vw, 3rem); margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.hors-ecran figure { aspect-ratio: 16 / 9; }
+.hors-ecran img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--arrondi); }
+.hors-ecran h3 { margin-top: 1.1rem; }
+.hors-ecran p { margin-top: .5rem; }
+/* Deux photos en hauteur, qui occupent ensemble la place d'une photo en largeur */
+.duo { display: grid; grid-template: 100% / 1fr 1fr; gap: .6rem; }
+.hors-ecran-suite { margin-top: 2.25rem; }
 
 /* ---------- 5. Projets ---------- */
 .catalogue { padding-bottom: clamp(4rem, 9vw, 7rem); }
@@ -332,7 +338,7 @@ details.repli > div { padding-bottom: 1.75rem; }
 }
 
 @media (max-width: 60em) {
-  .victoire, .alternance, .a-propos, .contact-grille { grid-template-columns: minmax(0, 1fr); }
+  .victoire, .alternance, .contact-grille { grid-template-columns: minmax(0, 1fr); }
   .grille-phares > *, .grille-phares > :nth-child(-n+2) { grid-column: span 3; }
   .grille-phares > :first-child { grid-column: 1 / -1; }
   .fiche, .entreprise { grid-template-columns: minmax(0, 1fr); }
@@ -369,10 +375,10 @@ details.repli > div { padding-bottom: 1.75rem; }
 
 @media (max-width: 40em) {
   .ouverture-texte { grid-template-columns: minmax(0, 1fr); }
-  .portrait { order: -1; width: 7rem; }
+  .portrait { order: -1; width: 11rem; }
   .grille-phares { grid-template-columns: minmax(0, 1fr); }
   .grille-phares > *, .grille-phares > :nth-child(-n+2), .grille-phares > :first-child { grid-column: auto; }
-  .competences > div, .periodes li { grid-template-columns: minmax(0, 1fr); }
+  .competences > div, .periodes li, .hors-ecran { grid-template-columns: minmax(0, 1fr); }
   .liste-ac li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
   .segments { width: 100%; }
   .segments label { flex: 1; text-align: center; }

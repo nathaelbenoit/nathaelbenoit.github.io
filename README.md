@@ -57,7 +57,7 @@ Les pages HTML restent à la racine, car leur emplacement détermine leur adress
 | Ajouter une période d'alternance | `experiences.html` : copier un `<li>` en haut de la liste `periodes` |
 | Changer les projets phares, l'objectif ou le parcours | `index.html` |
 | Remplacer le CV | `assets/documents/cv-nathael-benoit.pdf`, en gardant le même nom. Changer aussi « Version 2025 » dans `index.html` |
-| Remplacer la photo | `assets/images/profil.png` (carrée, 500 px ou plus) |
+| Remplacer la photo | `assets/images/profil.webp` (carrée, 720 px, fond transparent) |
 | Changer les couleurs | Les variables en haut de `assets/css/styles.css` |
 | Changer le menu ou le pied de page | Les six pages HTML de la racine et les cinq de `en/`, où ils sont identiques |
 
