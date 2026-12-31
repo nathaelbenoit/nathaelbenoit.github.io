@@ -41,6 +41,7 @@ Ouvrir ensuite http://localhost:8000
 │   └── projets/<id>/      Un dossier par projet : visuel, PDF, vidéo, code
 ├── outils/
 │   ├── verifier.py        Contrôle des liens et des fichiers
+│   ├── versions.py        Numéros de version des styles et des scripts
 │   └── vignettes.py       Création des visuels en deux tailles
 ├── pages/                 Redirections depuis les anciennes adresses
 ├── _archives/             Anciennes images, non publiées
@@ -57,6 +58,7 @@ Les pages HTML restent à la racine, car leur emplacement détermine leur adress
 | Ajouter une période d'alternance | `experiences.html` : copier un `<li>` en haut de la liste `periodes` |
 | Changer les projets phares, l'objectif ou le parcours | `index.html` |
 | Remplacer le CV | `assets/documents/cv-nathael-benoit.pdf`, en gardant le même nom. Changer aussi « Version 2025 » dans `index.html` |
+| Ajouter une course à pied | Le tableau `courses` dans `index.html` et `en/index.html` |
 | Remplacer la photo | `assets/images/profil.webp` (carrée, 720 px, fond transparent) |
 | Changer les couleurs | Les variables en haut de `assets/css/styles.css` |
 | Changer le menu ou le pied de page | Les six pages HTML de la racine et les cinq de `en/`, où ils sont identiques |
@@ -88,15 +90,18 @@ Toute modification d'un texte français est à reporter en anglais. Un projet sa
 3. Ajouter un bloc à la fin de la liste dans `data/projets.js`. Le mode d'emploi est en haut du fichier. Le champ `type` vaut `Projet`, `Projet universitaire` ou `Concours` : c'est l'étiquette affichée sur l'image.
 4. Traduire ses textes dans `data/projets.en.js`.
 5. Ajouter ses deux adresses, française et anglaise, dans `sitemap.xml`.
-6. Lancer la vérification.
+6. Lancer les deux commandes de la partie « Vérifier et publier ».
 
 ## Vérifier et publier
 
 ```bash
+python outils/versions.py
 python outils/verifier.py
 ```
 
-Le script signale les liens cassés, les fichiers manquants ou inutilisés, les types inconnus, les traductions manquantes et les projets absents du plan du site. Il ne demande aucune installation.
+Le premier script met à jour le numéro placé derrière l'adresse des styles, des scripts et des données (`styles.css?v=...`). Le navigateur recharge ainsi un fichier dès qu'il a changé, au lieu d'afficher la nouvelle page avec d'anciens styles.
+
+Le second signale les numéros de version dépassés, les liens cassés, les fichiers manquants ou inutilisés, les types inconnus, les traductions manquantes et les projets absents du plan du site. Il ne demande aucune installation.
 
 Le travail se fait sur la branche `develop`. Fusionner `develop` dans `main` et pousser `main` met le site en ligne.
 

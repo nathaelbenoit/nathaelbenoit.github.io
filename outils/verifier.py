@@ -8,6 +8,8 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+from versions import avec_versions
+
 RACINE = Path(__file__).resolve().parent.parent
 SITE = "https://nathaelbenoit.github.io/"
 TYPES = ("Projet", "Projet universitaire", "Concours")
@@ -84,6 +86,8 @@ pages = [p for dossier in (RACINE, RACINE / "en", RACINE / "pages") for p in sor
 for page in pages:
     nom = page.relative_to(RACINE).as_posix()
     html = page.read_text(encoding="utf-8")
+    if avec_versions(html) != html:
+        erreurs.append(f"{nom} : styles ou scripts modifiés, lancer outils/versions.py")
     cibles = re.findall(r'(?:href|src)="([^"]+)"', html) + re.findall(r'content="0; url=([^"]+)"', html)
     cibles += [c for c in re.findall(r'content="(https://[^"]+)"', html) if c.startswith(SITE)]
     for cible in cibles:
