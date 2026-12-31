@@ -186,14 +186,17 @@ figcaption { margin-top: .6rem; color: var(--discret); font-size: .975rem; line-
 .competences strong { color: var(--encre); font-weight: 600; }
 
 /* À propos */
-.hors-ecran { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem clamp(1.5rem, 4vw, 3rem); margin-top: clamp(1.5rem, 3vw, 2.25rem); }
-.hors-ecran figure { aspect-ratio: 16 / 9; }
+.hors-ecran { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 2rem clamp(1.5rem, 4vw, 3rem); margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.hors-ecran-course { grid-row: span 2; }
+.hors-ecran figure { aspect-ratio: 3 / 2; margin-bottom: 1.1rem; }
 .hors-ecran img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--arrondi); }
-.hors-ecran h3 { margin-top: 1.1rem; }
 .hors-ecran p { margin-top: .5rem; }
-/* Deux photos en hauteur, qui occupent ensemble la place d'une photo en largeur */
-.duo { display: grid; grid-template: 100% / 1fr 1fr; gap: .6rem; }
-.hors-ecran-suite { margin-top: 2.25rem; }
+.courses { width: 100%; margin-top: .75rem; border-collapse: collapse; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.courses th, .courses td { padding: .65rem 0 .65rem 1rem; border-bottom: 1px solid var(--trait); text-align: right; vertical-align: top; white-space: nowrap; }
+.courses th:first-child { padding-left: 0; text-align: left; white-space: normal; }
+.courses thead th { padding-block: .4rem; color: var(--discret); font-size: .9rem; font-weight: 500; }
+.courses tbody th, .courses td:last-child { color: var(--encre); font-weight: 600; }
+.courses small { display: block; color: var(--discret); font-size: .92rem; font-weight: 400; }
 
 /* ---------- 5. Projets ---------- */
 .catalogue { padding-bottom: clamp(4rem, 9vw, 7rem); }
@@ -379,6 +382,7 @@ details.repli > div { padding-bottom: 1.75rem; }
   .grille-phares { grid-template-columns: minmax(0, 1fr); }
   .grille-phares > *, .grille-phares > :nth-child(-n+2), .grille-phares > :first-child { grid-column: auto; }
   .competences > div, .periodes li, .hors-ecran { grid-template-columns: minmax(0, 1fr); }
+  .hors-ecran-course { grid-row: auto; }
   .liste-ac li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
   .segments { width: 100%; }
   .segments label { flex: 1; text-align: center; }
